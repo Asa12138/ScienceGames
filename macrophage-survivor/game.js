@@ -1,9 +1,9 @@
 (()=>{
 const meta=document.createElement('meta')
 meta.name='application-version'
-meta.content="1.1.1"
+meta.content="1.2.0"
 document.head.appendChild(meta)
-document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=\"cell-logo\"></i>免疫观测站 <small>Immunity Observatory</small></div><span class=\"live\"><i></i> 显微视野在线</span></header>\n<main class=\"bench\">\n<aside class=\"side left\">\n<p class=\"eyebrow\">SPECIMEN ATLAS</p><h2>显微图鉴馆</h2>\n<div id=\"index-list\"></div>\n</aside>\n<section class=\"scope\" id=\"scope\" aria-label=\"竖屏游戏视野\">\n<canvas id=\"field\" aria-label=\"显微战场，拖动或用方向键移动\"></canvas>\n<fieldset id=\"home\" class=\"screen\" aria-label=\"免疫观测站\" disabled><div class=\"home-layout\">\n<div class=\"cover-top\"><button id=\"settings-open\" class=\"sound\" aria-label=\"设置\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 1-2h4l1 2 2 1 2 .1 2 3.5-1.1 2V13l1.1 2-2 3.5-2 .2-2 1-1 2.3h-4l-1-2.3-2-1-2-.2L3 15l1.1-2v-2.4L3 8.6l2-3.5 2-.1Z\"/><circle cx=\"12\" cy=\"12\" r=\"3.2\"/></svg></button>\n<button id=\"wallet-pill\" class=\"funds\" aria-label=\"ATP 余额，打开细胞培养室\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 8.5 5v10L12 22l-8.5-5V7Z M13.2 6.5l-5 6h3.6l-1 5 5-7h-3.4Z\"/></svg><b id=\"wallet\">0 ATP</b><small>培养 ›</small></button><button id=\"science-open\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C9 4 5 4 2.5 5.2v12.5c3-.8 6-.6 9.5 1.5 3.5-2.1 6.5-2.3 9.5-1.5V5.2C19 4 15 4 12 6Zm0 0v13M5.5 8l3 .6M15.5 8.6l3-.6\"/></svg>免疫科普</button></div>\n<div class=\"titleblock\"><div class=\"title-meta\"><p>MACROPHAGE SURVIVOR <i>V1.1.1</i></p><button id=\"rank-open\" aria-label=\"查看称号和排行\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h14v8c0 4-4 6-7 8-3-2-7-4-7-8Z M8.5 10l3.5-2.3 3.5 2.3 M8.5 13.5l3.5-2.3 3.5 2.3\"/></svg><b id=\"rank-label\">见习巡逻员</b></button></div><h1>巨噬幸存者<span>免疫防线</span></h1></div>\n<div id=\"stage\" aria-label=\"左右滑动切换出战细胞\"><canvas id=\"hero-view\" aria-hidden=\"true\"></canvas><button id=\"prev-hero\" aria-label=\"上一位细胞\">‹</button><button id=\"next-hero\" aria-label=\"下一位细胞\">›</button><p id=\"boot-status\" role=\"status\">正在准备显微视野… 如长时间停留，请重新打开。</p></div>\n<div id=\"stage-caption\" aria-live=\"polite\" aria-atomic=\"true\"><div class=\"spec-name\"><b id=\"hero-name\">巨噬细胞</b><small id=\"hero-trait\">吞噬与消化</small><small id=\"hero-active\">主动 · 伪足猛扑</small></div><div id=\"hero-stats\"><span>生命<b id=\"hero-hp\">100</b></span><span>移速<b id=\"hero-speed\">2档</b></span></div><button id=\"relic-open\" type=\"button\" aria-haspopup=\"dialog\">遗物匣 0/4</button></div>\n<div class=\"cover-bottom\">\n<div class=\"mode-switch\" role=\"group\" aria-label=\"巡逻模式\"><button id=\"mode-campaign\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 8 3v5c0 5-5 8-8 10-3-2-8-5-8-10V6Z M8 11h8m-4-4v8\"/></svg>防线战役</button><button id=\"mode-endless\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12c-2-3.3-3.4-5-5.8-5-5.7 0-5.7 10 0 10 2.4 0 4-2 5.8-5s3.4-5 5.8-5c5.7 0 5.7 10 0 10-2.4 0-4-2-5.8-5Z\"/></svg>无尽深渊</button></div>\n<div class=\"route-line\"><button id=\"route-open\"><b id=\"route-label\">第 1 关 · 破口初阵</b><span aria-hidden=\"true\">›</span></button><button id=\"choose-map\" disabled>器官战场</button><button id=\"new-run\" class=\"text-btn\" hidden>另开一局</button></div>\n<button id=\"start\" class=\"primary\" disabled><i class=\"play-mark\" aria-hidden=\"true\"></i><b id=\"start-label\">开始第 1 关</b><small id=\"start-meta\">45 秒实训</small></button>\n<nav class=\"dock\" aria-label=\"观测站导航\">\n<button id=\"atlas-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m14.5 3 4 2-4 7-4-2ZM13 11l-2 3M6 17h8M3 21h18M9 20c9 0 12-5 7.5-9.5M13.5 2.5l2.8 1.6\"/></svg><b>显微图鉴</b><small id=\"atlas-count\"></small></button>\n<button id=\"stamps-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 16c0-3 2-3.5 4.2-4-.3-2.5-1.7-3.5-1.7-5.2a4.5 4.5 0 1 1 9 0c0 1.7-1.4 2.7-1.7 5.2 2.2.5 4.2 1 4.2 4v1H5Z M4 21h16\"/></svg><b>检验印章</b></button>\n<button id=\"tree-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 3 3-3 3-3-3Zm0 6v4H5v4m7-4h7v4 M2 16h6v5H2Zm14 0h6v5h-6Z\"/></svg><b>技能树</b></button>\n<button id=\"rank-dock\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 3h11v5c0 4-2.5 6.5-5.5 6.5S6.5 12 6.5 8Zm-.4 2H3v2.5c0 2.5 1.5 4 4.5 4m10.4-6.5H21v2.5c0 2.5-1.5 4-4.5 4 M12 15v4m-5 2h10\"/></svg><b>荣耀排行</b></button>\n<button class=\"manual\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C8.8 4.3 5 4.2 2 5v14c3-.8 6.8-.7 10 1 3.2-1.7 7-1.8 10-1V5c-3-.8-6.8-.7-10 1Zm0 0v14 M5 8.5l4 .4m6 0 4-.4\"/></svg><b>生存手册</b></button>\n<button id=\"share-game\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V3m-4.5 4.5L12 3l4.5 4.5M6 11H4v10h16V11h-2\"/></svg><b>分享游戏</b></button></nav>\n<div class=\"cover-foot\"><button id=\"statement-open\" aria-haspopup=\"dialog\">免责与科普声明 <span aria-hidden=\"true\">›</span></button><small id=\"storage-note\" role=\"status\"></small></div>\n</div></div></fieldset>\n<div id=\"hud\" hidden><div class=\"meter xp\" aria-label=\"升级经验\"><i id=\"xp\"></i></div><div class=\"hud-top\">\n<div class=\"vitals\"><div class=\"avatar\"><i></i><b id=\"level\">Lv.1</b></div>\n<div class=\"gauges\"><div class=\"meter life\" aria-label=\"生命值\"><i id=\"hp\"></i><b id=\"hpnum\">100/100</b></div>\n</div></div>\n<div class=\"telemetry\"><small id=\"clock-label\">存活时间</small><strong id=\"time\" aria-label=\"存活时间\">00:00</strong><span id=\"phase-dots\" aria-label=\"防御进程\"><i></i><i></i><i></i><i></i></span></div>\n<div class=\"combat-tally\"><span title=\"已清除菌落\"><i aria-hidden=\"true\">🦠</i><b id=\"kills\">0</b></span><small id=\"virulence\" hidden></small></div>\n<button id=\"pause\" aria-label=\"暂停游戏\"><i></i><i></i></button></div>\n<div id=\"bossbar\" hidden aria-label=\"首领生命\"></div>\n<div id=\"cargo\"><span id=\"cargo-title\">溶酶体消化舱</span><b id=\"cargo-num\"></b><canvas id=\"slots\" aria-hidden=\"true\"></canvas></div>\n<div id=\"fixed-stick\" hidden aria-hidden=\"true\"><i></i></div>\n<div id=\"active-pad\" hidden><button id=\"active-1\" aria-label=\"职业主动技能\" aria-keyshortcuts=\"J Space\" title=\"职业技能（J 或空格）\"><canvas aria-hidden=\"true\"></canvas><b></b></button><button id=\"active-2\" aria-label=\"战术主动技能\" aria-keyshortcuts=\"K E\" title=\"战术技能（K 或 E）\"><canvas aria-hidden=\"true\"></canvas><b></b></button></div>\n<canvas id=\"core-dock\" aria-label=\"常驻技能\"></canvas><canvas id=\"relic-dock\" aria-label=\"首领遗物\" hidden></canvas><div id=\"barrier-readout\" role=\"meter\" aria-label=\"血脑屏障完整度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" hidden><span>血脑屏障</span><b id=\"barrier-percent\">100%</b></div><canvas id=\"status-rings\" aria-label=\"短效状态\"></canvas><div id=\"threat\" hidden aria-label=\"增援方位预警\"></div><p id=\"banner\" hidden role=\"status\"></p></div>\n<div id=\"coach\" hidden><div id=\"coach-ring\"></div><div id=\"coach-card\"><p id=\"coach-text\"></p><div class=\"coach-actions\"><button id=\"coach-skip\" type=\"button\">跳过指引</button><button id=\"coach-next\" class=\"primary\" type=\"button\">下一步</button></div></div></div>\n<section id=\"sheet\" class=\"overlay\" hidden role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"sheet-title\"><div class=\"panel\"><p id=\"sheet-kicker\" class=\"eyebrow\"></p><h2 id=\"sheet-title\"></h2><div id=\"sheet-body\"></div></div></section>\n<div id=\"home-toast\" hidden role=\"status\" aria-live=\"polite\"></div>\n<div id=\"outro\" hidden role=\"status\"><div><strong id=\"outro-title\"></strong><span id=\"outro-reason\"></span></div></div>\n<section id=\"result\" class=\"overlay\" hidden aria-labelledby=\"result-title\"><div class=\"report-wrap\">\n<header class=\"result-head\"><h2 id=\"result-title\" tabindex=\"-1\"></h2><p id=\"result-reason\"></p></header>\n<img id=\"report-img\" alt=\"虚拟游戏战报 · 免疫防线创意模拟\"><div id=\"atp-earned\" role=\"status\"></div><div class=\"report-buttons\"><button id=\"next-stage\" class=\"primary\" hidden>下一关</button><button id=\"restart\" class=\"primary\">再来一局</button></div>\n<div class=\"report-secondary\"><button id=\"export\">保存战报图片</button><button id=\"share-report\">发表笔记</button><button id=\"rank-submit\" hidden>提交到平台榜</button></div>\n<small id=\"rank-status\" role=\"status\"></small><button id=\"back-home\" class=\"text-btn back-nav\">返回观测站</button><small id=\"result-storage\" role=\"status\"></small><small id=\"export-status\" role=\"status\"></small></div></section>\n\n</section>\n<aside class=\"side right\"><p class=\"eyebrow\">PATROL TIMELINE</p><h2>防御进程</h2>\n<ol class=\"timeline\"><li><b>00:00</b><span>免疫防线启动</span></li><li><b>01:00</b><span>局部炎症反应</span></li><li><b>01:30</b><span>高烧免疫加速</span></li><li><b>02:00</b><span>MRSA 菌王入侵</span></li><li><b>03:00</b><span>防守目标达成</span></li></ol>\n<div class=\"record\"><p>个人最长存活</p><span id=\"mobile-best\" hidden>00:00</span><strong id=\"best\">00:00</strong></div>\n</aside>\n</main>\n<footer class=\"foot\"><span><i class=\"cross\"></i> 显微观测台</span><span><kbd>W A S D</kbd> / 方向键移动 <i>·</i> <kbd>J</kbd> 职业技能 <i>·</i> <kbd>K</kbd> 战术技能</span></footer>\n"
+document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=\"cell-logo\"></i>免疫观测站 <small>Immunity Observatory</small></div><span class=\"live\"><i></i> 显微视野在线</span></header>\n<main class=\"bench\">\n<aside class=\"side left\">\n<p class=\"eyebrow\">SPECIMEN ATLAS</p><h2>显微图鉴馆</h2>\n<div id=\"index-list\"></div>\n</aside>\n<section class=\"scope\" id=\"scope\" aria-label=\"竖屏游戏视野\">\n<canvas id=\"field\" aria-label=\"显微战场，拖动或用方向键移动\"></canvas>\n<fieldset id=\"home\" class=\"screen\" aria-label=\"免疫观测站\" disabled><div class=\"home-layout\">\n<div class=\"cover-top\"><button id=\"settings-open\" class=\"sound\" aria-label=\"设置\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 1-2h4l1 2 2 1 2 .1 2 3.5-1.1 2V13l1.1 2-2 3.5-2 .2-2 1-1 2.3h-4l-1-2.3-2-1-2-.2L3 15l1.1-2v-2.4L3 8.6l2-3.5 2-.1Z\"/><circle cx=\"12\" cy=\"12\" r=\"3.2\"/></svg></button>\n<button id=\"wallet-pill\" class=\"funds\" aria-label=\"ATP 余额，打开细胞培养室\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 8.5 5v10L12 22l-8.5-5V7Z M13.2 6.5l-5 6h3.6l-1 5 5-7h-3.4Z\"/></svg><b id=\"wallet\">0 ATP</b><small>培养 ›</small></button><button id=\"science-open\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C9 4 5 4 2.5 5.2v12.5c3-.8 6-.6 9.5 1.5 3.5-2.1 6.5-2.3 9.5-1.5V5.2C19 4 15 4 12 6Zm0 0v13M5.5 8l3 .6M15.5 8.6l3-.6\"/></svg>免疫科普</button></div>\n<div class=\"titleblock\"><div class=\"title-meta\"><p>MACROPHAGE SURVIVOR <i>V1.2.0</i></p><button id=\"rank-open\" aria-label=\"查看称号和排行\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h14v8c0 4-4 6-7 8-3-2-7-4-7-8Z M8.5 10l3.5-2.3 3.5 2.3 M8.5 13.5l3.5-2.3 3.5 2.3\"/></svg><b id=\"rank-label\">见习巡逻员</b></button></div><h1>巨噬幸存者<span>免疫防线</span></h1></div>\n<div id=\"stage\" aria-label=\"左右滑动切换出战细胞\"><canvas id=\"hero-view\" aria-hidden=\"true\"></canvas><button id=\"prev-hero\" aria-label=\"上一位细胞\">‹</button><button id=\"next-hero\" aria-label=\"下一位细胞\">›</button><p id=\"boot-status\" role=\"status\">正在准备显微视野… 如长时间停留，请重新打开。</p></div>\n<div id=\"stage-caption\" aria-live=\"polite\" aria-atomic=\"true\"><div class=\"spec-name\"><b id=\"hero-name\">巨噬细胞</b><small id=\"hero-trait\">吞噬与消化</small><small id=\"hero-active\">主动 · 伪足猛扑</small></div><div id=\"hero-stats\"><span>生命<b id=\"hero-hp\">100</b></span><span>移速<b id=\"hero-speed\">2档</b></span></div><button id=\"relic-open\" type=\"button\" aria-haspopup=\"dialog\">遗物匣 0/4</button></div>\n<div class=\"cover-bottom\">\n<div class=\"mode-switch\" role=\"group\" aria-label=\"巡逻模式\"><button id=\"mode-campaign\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 8 3v5c0 5-5 8-8 10-3-2-8-5-8-10V6Z M8 11h8m-4-4v8\"/></svg>防线战役</button><button id=\"mode-endless\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12c-2-3.3-3.4-5-5.8-5-5.7 0-5.7 10 0 10 2.4 0 4-2 5.8-5s3.4-5 5.8-5c5.7 0 5.7 10 0 10-2.4 0-4-2-5.8-5Z\"/></svg>无尽深渊</button></div>\n<div class=\"route-line\"><button id=\"route-open\"><b id=\"route-label\">第 1 关 · 破口初阵</b><span aria-hidden=\"true\">›</span></button><button id=\"choose-map\" disabled>器官战场</button><button id=\"new-run\" class=\"text-btn\" hidden>另开一局</button></div>\n<button id=\"start\" class=\"primary\" disabled><i class=\"play-mark\" aria-hidden=\"true\"></i><b id=\"start-label\">开始第 1 关</b><small id=\"start-meta\">45 秒实训</small></button>\n<nav class=\"dock\" aria-label=\"观测站导航\">\n<button id=\"atlas-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m14.5 3 4 2-4 7-4-2ZM13 11l-2 3M6 17h8M3 21h18M9 20c9 0 12-5 7.5-9.5M13.5 2.5l2.8 1.6\"/></svg><b>显微图鉴</b><small id=\"atlas-count\"></small></button>\n<button id=\"stamps-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 16c0-3 2-3.5 4.2-4-.3-2.5-1.7-3.5-1.7-5.2a4.5 4.5 0 1 1 9 0c0 1.7-1.4 2.7-1.7 5.2 2.2.5 4.2 1 4.2 4v1H5Z M4 21h16\"/></svg><b>检验印章</b></button>\n<button id=\"tree-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 3 3-3 3-3-3Zm0 6v4H5v4m7-4h7v4 M2 16h6v5H2Zm14 0h6v5h-6Z\"/></svg><b>技能树</b></button>\n<button id=\"rank-dock\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 3h11v5c0 4-2.5 6.5-5.5 6.5S6.5 12 6.5 8Zm-.4 2H3v2.5c0 2.5 1.5 4 4.5 4m10.4-6.5H21v2.5c0 2.5-1.5 4-4.5 4 M12 15v4m-5 2h10\"/></svg><b>荣耀排行</b></button>\n<button class=\"manual\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C8.8 4.3 5 4.2 2 5v14c3-.8 6.8-.7 10 1 3.2-1.7 7-1.8 10-1V5c-3-.8-6.8-.7-10 1Zm0 0v14 M5 8.5l4 .4m6 0 4-.4\"/></svg><b>生存手册</b></button>\n<button id=\"share-game\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V3m-4.5 4.5L12 3l4.5 4.5M6 11H4v10h16V11h-2\"/></svg><b>分享游戏</b></button></nav>\n<div class=\"cover-foot\"><button id=\"statement-open\" aria-haspopup=\"dialog\">免责与科普声明 <span aria-hidden=\"true\">›</span></button><small id=\"storage-note\" role=\"status\"></small></div>\n</div></div></fieldset>\n<div id=\"hud\" hidden><div class=\"meter xp\" aria-label=\"升级经验\"><i id=\"xp\"></i></div><div class=\"hud-top\">\n<div class=\"vitals\"><div class=\"avatar\"><i></i><b id=\"level\">Lv.1</b></div>\n<div class=\"gauges\"><div class=\"meter life\" aria-label=\"生命值\"><i id=\"hp\"></i><b id=\"hpnum\">100/100</b></div>\n</div></div>\n<div class=\"telemetry\"><small id=\"clock-label\">存活时间</small><strong id=\"time\" aria-label=\"存活时间\">00:00</strong><span id=\"phase-dots\" aria-label=\"防御进程\"><i></i><i></i><i></i><i></i></span></div>\n<div class=\"combat-tally\"><span title=\"已清除菌落\"><i aria-hidden=\"true\">🦠</i><b id=\"kills\">0</b></span><small id=\"virulence\" hidden></small></div>\n<button id=\"pause\" aria-label=\"暂停游戏\"><i></i><i></i></button><button id=\"time-scale\" type=\"button\" aria-label=\"切换战斗倍速\" aria-keyshortcuts=\"V\">1×</button></div>\n<div id=\"bossbar\" hidden aria-label=\"首领生命\"></div>\n<div id=\"cargo\"><span id=\"cargo-title\">溶酶体消化舱</span><b id=\"cargo-num\"></b><canvas id=\"slots\" aria-hidden=\"true\"></canvas></div>\n<div id=\"fixed-stick\" hidden aria-hidden=\"true\"><i></i></div>\n<div id=\"active-pad\" hidden><button id=\"active-1\" aria-label=\"职业主动技能\" aria-keyshortcuts=\"J Space\" title=\"职业技能（J 或空格）\"><canvas aria-hidden=\"true\"></canvas><b></b></button><button id=\"active-2\" aria-label=\"战术主动技能\" aria-keyshortcuts=\"K E\" title=\"战术技能（K 或 E）\"><canvas aria-hidden=\"true\"></canvas><b></b></button></div>\n<canvas id=\"core-dock\" aria-label=\"常驻技能\"></canvas><canvas id=\"relic-dock\" aria-label=\"首领遗物\" hidden></canvas><div id=\"barrier-readout\" role=\"meter\" aria-label=\"血脑屏障完整度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" hidden><span>血脑屏障</span><b id=\"barrier-percent\">100%</b></div><canvas id=\"status-rings\" aria-label=\"短效状态\"></canvas><div id=\"threat\" hidden aria-label=\"增援方位预警\"></div><p id=\"banner\" hidden role=\"status\"></p></div>\n<div id=\"coach\" hidden><div id=\"coach-ring\"></div><div id=\"coach-card\"><p id=\"coach-text\"></p><div class=\"coach-actions\"><button id=\"coach-skip\" type=\"button\">跳过指引</button><button id=\"coach-next\" class=\"primary\" type=\"button\">下一步</button></div></div></div>\n<section id=\"sheet\" class=\"overlay\" hidden role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"sheet-title\"><div class=\"panel\"><p id=\"sheet-kicker\" class=\"eyebrow\"></p><h2 id=\"sheet-title\"></h2><div id=\"sheet-body\"></div></div></section>\n<div id=\"home-toast\" hidden role=\"status\" aria-live=\"polite\"></div>\n<div id=\"outro\" hidden role=\"status\"><div><strong id=\"outro-title\"></strong><span id=\"outro-reason\"></span></div></div>\n<section id=\"result\" class=\"overlay\" hidden aria-labelledby=\"result-title\"><div class=\"report-wrap\">\n<header class=\"result-head\"><h2 id=\"result-title\" tabindex=\"-1\"></h2><p id=\"result-reason\"></p></header>\n<img id=\"report-img\" alt=\"虚拟游戏战报 · 免疫防线创意模拟\"><div id=\"atp-earned\" role=\"status\"></div><div class=\"report-buttons\"><button id=\"next-stage\" class=\"primary\" hidden>下一关</button><button id=\"restart\" class=\"primary\">再来一局</button></div>\n<div class=\"report-secondary\"><button id=\"export\">保存战报图片</button><button id=\"share-report\">发表笔记</button><button id=\"rank-submit\" hidden>提交到平台榜</button></div>\n<small id=\"rank-status\" role=\"status\"></small><button id=\"back-home\" class=\"text-btn back-nav\">返回观测站</button><small id=\"result-storage\" role=\"status\"></small><small id=\"export-status\" role=\"status\"></small></div></section>\n\n</section>\n<aside class=\"side right\"><p class=\"eyebrow\">PATROL TIMELINE</p><h2>防御进程</h2>\n<ol class=\"timeline\"><li><b>00:00</b><span>免疫防线启动</span></li><li><b>01:00</b><span>局部炎症反应</span></li><li><b>01:30</b><span>高烧免疫加速</span></li><li><b>02:00</b><span>MRSA 菌王入侵</span></li><li><b>03:00</b><span>防守目标达成</span></li></ol>\n<div class=\"record\"><p>个人最长存活</p><span id=\"mobile-best\" hidden>00:00</span><strong id=\"best\">00:00</strong></div>\n</aside>\n</main>\n<footer class=\"foot\"><span><i class=\"cross\"></i> 显微观测台</span><span><kbd>W A S D</kbd> / 方向键移动 <i>·</i> <kbd>J</kbd> 职业技能 <i>·</i> <kbd>K</kbd> 战术技能</span></footer>\n"
 })();
 (function () {
   'use strict';
@@ -860,7 +860,8 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     neutrophil:{name:'中性粒细胞',trait:'触杀蓄网，持续耗血',hp:90,speed:128,mode:'nets',cost:150},
     nk:{name:'NK 细胞',trait:'三束齐射，优先感染',hp:85,speed:112,mode:'laser',cost:250},
     dc:{name:'树突状细胞',trait:'触手采集，召唤军团',hp:75,speed:92,mode:'summon',cost:350},
-    baso:{name:'嗜碱性粒细胞',trait:'颗粒追击，全屏击退',hp:88,speed:102,mode:'granule',cost:900}
+    baso:{name:'嗜碱性粒细胞',trait:'颗粒追击，全屏击退',hp:88,speed:102,mode:'granule',cost:900},
+    eos:{name:'嗜酸性粒细胞',trait:'嗜酸性颗粒，溅射控场',hp:92,speed:100,mode:'eosin',cost:900}
   };
   var maps={
     skin:{name:'皮肤毛细血管破口',short:'皮肤',info:'金色纤维蛋白网会减缓大型敌人与玩家。',unlock:'初始开放'},
@@ -880,7 +881,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   var stampHints={overeat:'满舱硬撞十五次，或在满载时阵亡。',waterloo:'不带抗体啃荚膜，连滑十跤。',poison:'扛住抗生素后的紫环反扑并通关。',enemy_of_enemy:'引导长腿 T4，裂解一次精英或首领。',sterile:'肠道通关，一口益生菌也别误吃。',precision:'脑屏障保住至少 92%，带它通关。',coffee:'喝完两杯冰美式，再活着下班。',night:'同一次熬夜，十五秒内连升两级。',cutter:'在绿线接合完成前拆散五次。',sweep:'一次主动或超武，在半秒内清掉十二只。',icu:'生命跌破 12%，再撑二十秒并获胜。',grand:'集齐四种细胞，各赢下一场战役。',watch:'深渊巡逻超过六分钟。'};
   Object.assign(achievements,{spore_breaker:'破壳消杀',true_eye:'火眼金睛',abyss_lord:'四王巡礼'});
   Object.assign(stampHints,{spore_breaker:'在倒计时内拆掉芽孢巨兽的三颗子核。',true_eye:'保留镜像，击破隐球菌真身并通关。',abyss_lord:'在同一局无尽深渊击败四种领主。'});
-  Object.assign(memorySkills,{strepto:'ros',salmonella:'actin',meningo:'igg',clostrid:'acid',cmv:'ctl',acineto:'c3',boss_cdiff:'ros',boss_crypto:'igg',boss_biofilm:'ctl'});
+  Object.assign(memorySkills,{malassezia:'igg',moraxella:'actin',campy:'actin',strepto:'ros',salmonella:'actin',meningo:'igg',clostrid:'acid',cmv:'ctl',acineto:'c3',boss_cdiff:'ros',boss_crypto:'igg',boss_biofilm:'ctl'});
   var bossKinds=['boss','boss_cdiff','boss_crypto','boss_biofilm'];
   function infected(k){return k==='latent'||k==='cmv';}
   function capsule(k){return k==='pneumo'||k==='meningo';}
@@ -889,6 +890,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     dash:{name:'伪足猛扑',hero:'macrophage',cd:7.5,effect:'向前突进并短暂免伤，沿路吞入最多两只，推进消化 40%。'},
     net:{name:'胞外诱捕网',hero:'neutrophil',cd:0,effect:'蓄满后在当前位置张开 120 半径网域，定身约 4.5 秒并造成 5 段共 60 点绞杀，期间停止耗血且暂停蓄能。高阶防线与无尽 4 分钟后首领约 2.2 秒脱困。'},
     salvo:{name:'穿孔素过载',hero:'nk',cd:10,effect:'连续射出六道穿透光束，末段引发范围爆裂。'},
+    eet:{name:'线粒体 DNA 网',hero:'eos',cd:14,effect:'向最近目标释放线粒体 DNA，在落点织网 4 秒。网内敌人减速 40%，每半秒受到 8 点伤害。'},
     histamine:{name:'组胺释放',hero:'baso',cd:18,effect:'清除普通 B 级。普通 A 级生命减半、推至场边。S 级、首领与特殊单位仅击退一个身位。'},
     rally:{name:'趋化集结令',hero:'dc',cd:11,effect:'召回军团守卫身边光环，四秒内攻速大幅提升并牵引全场抗原。'},
     mist:{name:'高压酸雾排空',cd:12,cdStep:1.5,power:55,gain:20,effect:'排空消化舱并向前喷射酸雾，每排空一格额外增伤并掉落抗原；扇形破荚膜、腐蚀并减速 40%。',science:'游戏将溶酶体的酸性降解改编为定向酸雾。'},
@@ -906,6 +908,9 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     meningo:['脑膜炎奈瑟菌','荚膜 · 微雾','#acb8ff',30,13,23,'用 IgG 或酸雾拆掉双球外的荚膜。击碎后绕开暂时留下的蓝雾。'],
     clostrid:['产气荚膜梭菌','双槽 · 气浪','#bc95ba',34,13,18,'吞入时预留两格消化舱。武器击碎它会将附近单位推开。'],
     cmv:['巨细胞感染母体','宿主细胞 · 双环裂解','#a5a0ff',48,20,11,'双环倒计时结束后散出两圈颗粒。用 NK 或 CTL 优先处理。'],
+    malassezia:['糠秕马拉色菌','出芽 · 一次分身','#ffb478',22,12,19,'橙色芽体会在第 6 秒脱落，变成一只小酵母。趁橙环合拢前清除母体。'],
+    moraxella:['卡他莫拉菌','双球 · 连冲两次','#86c6ff',24,12,26,'冰蓝双球亮起时锁定方向，随后连续短冲两次。第一冲后继续横移。'],
+    campy:['空肠弯曲菌','弯杆 · 摆动追击','#60f4c5',16,11,42,'青绿弯杆一边左右摆动一边接近。贴近后改走直线，别沿着它的来路后退。'],
     acineto:['鲍曼不动杆菌','盾卫 · 天生耐药','#a6c9d7',34,12,14,'钢蓝盾卫出现时有短时护甲，外围紫环持续减伤。穿透或吞噬能绕过护甲。'],
     boss_cdiff:['艰难梭菌 · 芽孢巨兽','首领 · 芽孢再生','#d5bb79',520,31,22,'绕开琥珀色酸滩，准备连续两次侧移。休眠期在八秒内拆掉三颗子核，巨兽会陷入虚弱。'],
     boss_crypto:['新型隐球菌 · 巨荚膜母体','首领 · 潮汐镜像','#d3a4ee',520,32,18,'击穿荚膜，沿着缺口穿过潮汐弹环。末阶段认准发出金光的真身。'],
@@ -929,6 +934,9 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     meningo:['Neisseria meningitidis','A','双球微雾','蓝色微雾散去后再回头拾取抗原。'],
     clostrid:['Clostridium perfringens','A','气浪鼓手','预留两格，或者借一阵气浪挪开菌群。'],
     cmv:['CMV-infected host cell','S','双层倒计时','盯住猫头鹰眼，在两个光环合拢前动手。'],
+    malassezia:['Malassezia furfur','A','出芽倒计时','橙环合拢前吞下它，就能少追一只小酵母。'],
+    moraxella:['Moraxella catarrhalis','A','双球连冲','蓝光一亮就横移，第二冲仍沿原方向。'],
+    campy:['Campylobacter jejuni','B','弯道追兵','远看像海鸥展翅，近了却会沿直线追来。'],
     acineto:['Acinetobacter baumannii','A','天生盾卫','紫环后面，往往还藏着更脆弱的靶子。'],
     boss_cdiff:['Clostridioides difficile','S','三核倒计时','八秒之内打碎三颗琥珀核，迎接破壳窗口。'],
     boss_crypto:['Cryptococcus neoformans','S','潮汐镜像','锁定闪金核，别让半透明的影子带走火力。'],
@@ -944,13 +952,17 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   tips.timeout=['实训时间已到。盯住关底标记，优先处理首领，再把火力留给周围的菌群。'];
   tips.barrier=['屏障先一步失守。换用 IgG、补体和 CTL，把伤害集中在单个目标。'];
   tips.bleed=['中性粒细胞巡逻时持续耗血。及时接触小怪补充生命，才能等到下一张网。'];
-  upgrades.turret={name:'B 细胞抗体炮台',effect:'每级增加一名环绕发射抗体的 B 细胞。',science:'B 细胞可分化为分泌抗体的浆细胞。'};
+  upgrades.basic={name:'普攻强化',effect:'每级提升 20% 职业普攻伤害。吞噬和触杀额外向周围溅射伤害。',science:'普攻数值用来表现不同细胞的攻击特点。'};
+  upgrades.haste={name:'主动冷却缩减',effect:'每级缩短 10% 职业和战术技能冷却。中性粒细胞改为加快蓄网。',science:'冷却表示再次发动技能前的等待时间，具体比例为游戏设定。'};
+  function basicPower(g,n){return n*(1+.2*(g.levels.basic||0));}
+  function activeScale(levels){return 1-.1*(levels.haste||0);}
+  upgrades.turret={name:'B 细胞抗体炮台',effect:'每级增加一名 B 细胞，偶尔发出 IgE。嗜碱性粒细胞自带肥大细胞，其他角色在 B 细胞 Lv.2 获得嗜碱护卫。',science:'B 细胞可分化为分泌抗体的浆细胞。'};
   var thresholds=[8,12,16,18,25,34,45,58,73,92,108,136,172,194];
   function nextXP(level){return level<=thresholds.length?thresholds[level-1]:194+(level-14)*45+7*Math.pow(level-14,2);}
   function antigenValue(e,digested){
     if(bossKinds.indexOf(e.kind)>=0)return 9;
     if(e.cloned)return .5;
-    if(['tb','pylori','ecoli','candida','latent','cmv','clostrid','meningo'].indexOf(e.kind)>=0||e.resistant)return digested?3:2.5;
+    if(['tb','pylori','ecoli','candida','latent','cmv','clostrid','meningo','malassezia','moraxella'].indexOf(e.kind)>=0||e.resistant)return digested?3:2.5;
     return digested?1.5:1;
   }
   // Display ranks describe an upgrade at rest. The pause instruments map the live
@@ -972,6 +984,8 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       [['容量',5+level*2,'槽'],['消化',Math.min(5,1+level),'档']];
     if(k==='c3')return [['',2,'颗追踪球'],['威力',level,'档']];
     if(k==='ifn')return [['火力',5*level,'%'],['易伤',vulnerability(level),'%']];
+    if(k==='basic')return h.mode==='nets'||h.mode==='cargo'?[['普攻 +',20*level,'%'],['溅射',4*level,'点']]:[['普攻 +',20*level,'%']];
+    if(k==='haste')return [['主动冷却 −',10*level,'%']];
     if(k==='mhc')return [['冷却缩短',8*level,'%'],['记忆抗原',1,'颗/12次']];
     if(k==='turret')return [['',(h.mode==='summon'?2:0)+level,'名 B 细胞'],['威力',level,'档']];
     if(k==='ctl')return [['',level,'名 CTL'],['威力',level,'档']];
@@ -998,24 +1012,24 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     }).join(' · ');
   }
   var releaseNote=window.miniRelease?window.miniRelease.note:{
-    version:'1.1.1',
-    title:'版本更新公告',
+    version:'1.2.0',
+    title:'新角色、首领遗物与新敌人',
     items:[
-      ['第 13–16 关开放', '通关第 12 关后，继续挑战皮下围城、肺泡回旋、肠壁拉锯和屏障终夜。'],
-      ['新角色 · 嗜碱性粒细胞', '花 900 ATP 解锁。释放组胺可清除普通 B 级敌人，将普通 A 级敌人推到场边并扣掉一半生命。'],
-      ['NK 多目标攻击，B、T 细胞双环护卫', 'NK 普攻可同时锁定三个目标。所有角色都能召唤 B、T 细胞，每升一级多一名伙伴。'],
-      ['ATP 培养室扩建', '点首页 ATP 余额，强化攻击、减伤和主动技能冷却，每项可升六级。'],
-      ["人体免疫科普馆上新", "在「白细胞图谱」认识嗜碱性粒细胞，分别了解 B、T 细胞。再到「游戏vs科学」看看组胺、三束光和双环护卫的原理。"],
-      ['更新公告可以回看', '每个新版首次进入时会弹出公告。之后可在「设置 → 更新公告」查看。']
+      ["嗜酸性粒细胞登场", "900 ATP 解锁。嗜酸性颗粒命中后溅射，第三关起可向最近的敌人撒出线粒体 DNA 网，减速并持续伤害。"],
+      ["IgE 与组胺联动", "嗜碱性粒细胞自带肥大细胞。选 B 细胞，偶尔发出的 IgE 可触发小范围组胺，或将本次组胺剩余冷却减半。其他角色的 B 细胞升到二级会召来嗜碱护卫。"],
+      ["首领遗物可带三件", "点遗物名称展开详情，满槽时点「替换」再选装备位。每局从 Lv.1 开始，再捡同款升一级，最高 Lv.3。"],
+      ["三种新敌人", "皮肤出现会出芽的糠秕马拉色菌，肺泡有连冲两次的卡他莫拉菌，肠道有摆动追击的空肠弯曲菌。"],
+      ["全角色新升级", "升级可选「普攻强化」和「主动冷却缩减」。中性粒细胞蓄网也会变快。"],
+      ["战斗倍速", "点战场右上角的倍速按钮，在 1×、1.5× 和 2× 之间切换。"]
     ]
   };
   window.DisplayTier={speedTier:speedTier,reachTier:reachTier,digestTier:digestTier,tierDesc:tierDesc,upgradeDelta:upgradeDelta};
   var bossRelicMap={boss:'plasmid_crown',boss_cdiff:'spore_carapace',boss_crypto:'capsule_prism',boss_biofilm:'biofilm_tendrils'};
-  var relicSlotCap=2,relicMaxLevel=3;
+  var relicSlotCap=3,relicMaxLevel=3;
   var relics=Object.assign(Object.create(null),{
     plasmid_crown:{
       name:'紫金质粒皇冠',short:'质粒冠',glyph:'冠',color:'#d8a6ff',accent:'#ffd875',bossKind:'boss',
-      tag:'周期护膜 · 受击反震',unlockHint:'击败第 5 关或无尽深渊中的 MRSA 耐药菌王解锁',
+      tag:'周期护膜 · 受击反震',stage:5,unlockHint:'击败第 5 关或无尽深渊中的 MRSA 耐药菌王解锁',
       science:'夺取耐药菌王的耐药质粒，将其改写为细胞膜外抗压屏障。',
       levels:[
         {cooldown:9,reduction:.45,damage:24,desc:'每 9 秒生成护膜，抵挡单次伤害的 45%（至少抵挡 4 点）。破膜时反震 72px，造成 24 伤害并击退小怪。'},
@@ -1025,7 +1039,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     },
     spore_carapace:{
       name:'琥珀芽孢甲壳',short:'芽孢甲',glyph:'壳',color:'#f2c976',accent:'#fff3ba',bossKind:'boss_cdiff',
-      tag:'抗减速 · 危急复苏',unlockHint:'击败第 6 关或无尽深渊中的芽孢巨兽解锁',
+      tag:'抗减速 · 危急复苏',stage:6,unlockHint:'击败第 6 关或无尽深渊中的芽孢巨兽解锁',
       science:'仿生芽孢抗逆外壳，将剧毒休眠机制转化为免疫细胞应急再生。',
       levels:[
         {cooldown:28,resist:.5,heal:.22,damage:35,desc:'减免 50% 地面减速，毒滩伤害减半。生命降至 35% 时回复最大生命的 22%，释放 90px、35 伤害的冲击波。冷却 28 秒。'},
@@ -1035,7 +1049,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     },
     capsule_prism:{
       name:'棱光多糖晶冠',short:'棱光冠',glyph:'棱',color:'#b8f3ff',accent:'#ffe39a',bossKind:'boss_crypto',
-      tag:'拦截弹幕 · 金核反击',unlockHint:'击败第 7 关或无尽深渊中的巨荚膜母体解锁',
+      tag:'拦截弹幕 · 金核反击',stage:7,unlockHint:'击败第 7 关或无尽深渊中的巨荚膜母体解锁',
       science:'驯化隐球菌多糖荚膜与折射特性，偏折来袭弹幕并反击穿透光刺。',
       levels:[
         {cooldown:3.5,count:2,damage:16,desc:'每 3.5 秒可拦截 46px 内的弹幕，或蓄满后攻击近敌。发射 2 道金刺，每道造成 16 穿透伤害并破荚膜。'},
@@ -1045,7 +1059,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     },
     biofilm_tendrils:{
       name:'青脉共鸣菌丝',short:'共鸣丝',glyph:'丝',color:'#79efb8',accent:'#d6ffea',bossKind:'boss_biofilm',
-      tag:'移速拾取 · 群体虹吸',unlockHint:'击败第 8 关或无尽深渊中的生物被膜母巢解锁',
+      tag:'移速拾取 · 群体虹吸',stage:8,unlockHint:'击败第 8 关或无尽深渊中的生物被膜母巢解锁',
       science:'反向接管生物被膜的群体感应网络，抽取周围病原体活力滋养自身。',
       levels:[
         {cooldown:1.8,count:2,speed:.08,magnet:.18,damage:10,heal:.8,desc:'移速 +8%，拾取范围 +18%。每 1.8 秒虹吸 115px 内最多 2 敌，每条连线造成 10 伤害并减速，回复 0.8 生命。'},
@@ -1054,17 +1068,17 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       ]
     }
   });
-  window.ImmuneData = {relics:relics,bossRelicMap:bossRelicMap,relicSlotCap:relicSlotCap,relicMaxLevel:relicMaxLevel,releaseNote:releaseNote,bossKinds:bossKinds,capsule:capsule,cargoSlots:cargoSlots,infected:infected,vulnerability:vulnerability,cooldownScale:cooldownScale,actives:actives,stampHints:stampHints,nextXP:nextXP,antigenValue:antigenValue,heroes:heroes,maps:maps,events:events,achievements:achievements,memorySkills:memorySkills,species:species,upgrades:upgrades,supers:supers,tips:tips,clock:clock};
+  window.ImmuneData = {basicPower:basicPower,activeScale:activeScale,relics:relics,bossRelicMap:bossRelicMap,relicSlotCap:relicSlotCap,relicMaxLevel:relicMaxLevel,releaseNote:releaseNote,bossKinds:bossKinds,capsule:capsule,cargoSlots:cargoSlots,infected:infected,vulnerability:vulnerability,cooldownScale:cooldownScale,actives:actives,stampHints:stampHints,nextXP:nextXP,antigenValue:antigenValue,heroes:heroes,maps:maps,events:events,achievements:achievements,memorySkills:memorySkills,species:species,upgrades:upgrades,supers:supers,tips:tips,clock:clock};
 }());
 
 ;
 (function(){
   'use strict';
-  var D=window.ImmuneData,primary={cargo:'dash',nets:'net',laser:'salvo',summon:'rally',granule:'histamine'},tactics=['mist','pulse','veil'];
+  var D=window.ImmuneData,primary={cargo:'dash',nets:'net',laser:'salvo',summon:'rally',granule:'histamine',eosin:'eet'},tactics=['mist','pulse','veil'];
   function status(g,slot){
     var k=slot===1?primary[g.hero.mode]:tactics.filter(function(id){return g.levels[id]>0;})[0];
     var a=D.actives[k],locked=(g.mode!=='endless'&&g.stage<3)||!a,cd=a?a.cd-(a.cdStep||0)*Math.max(0,(g.levels[k]||1)-1):0;
-    cd*=D.cooldownScale(g.levels)*(1-(g.coolBonus||0)/100);
+    cd*=D.activeScale(g.levels)*D.cooldownScale(g.levels)*(1-(g.coolBonus||0)/100);
     var left=Math.max(0,(g['actUntil'+slot]||0)-g.time),ratio=cd?Math.min(1,left/cd):0;
     if(k==='net'){ratio=1-g.netEnergy/100;left=0;}
     return {key:k||'',name:a?a.name:'战术槽',locked:locked,ready:!locked&&ratio<=0,ratio:ratio,left:left,cd:cd};
@@ -1136,7 +1150,13 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       });
       ops.fx('ring',p.x,p.y,netR,'#f3ffff',.55);
     }
+    if(k==='eet'){
+      var center=ops.nearest(p,null,260+22*g.levels.actin)||p;
+      g.eetX=center.x;g.eetY=center.y;g.eetUntil=g.time+4;g.eetTick=g.time;g.eetTicks=8;
+      ops.fx('ring',center.x,center.y,94,'#ffab86',.5);
+    }
     if(k==='histamine'){
+      g.igeUsed=false;
       var height=ops.height();
       g.enemies.slice().forEach(function(e){
         if(e.dead)return;
@@ -1185,10 +1205,19 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     return true;
   }
   function tick(g,ops){
+    if(g.eetUntil>g.time){
+      var center={x:g.eetX,y:g.eetY},pulse=g.eetTicks>0&&g.time>=g.eetTick;
+      if(pulse){g.eetTick+=.5;g.eetTicks--;}
+      g.enemies.forEach(function(e){
+        if(e.dead||gap(e,center)>94+e.r)return;
+        e.slowUntil=Math.max(e.slowUntil||0,g.time+.05);
+        if(pulse)ops.damage(e,8);
+      });
+    }
     while(g.beams>0&&g.time>=g.nextBeam)beam(g,ops);
     if(g.shieldUntil<=g.time)g.shieldHP=0;
   }
-  window.ActiveSkills={status:status,cast:cast,tick:tick,fireRay:fireRay,aimRay:aimRay};
+  window.ActiveSkills={primary:primary,status:status,cast:cast,tick:tick,fireRay:fireRay,aimRay:aimRay};
 }());
 
 ;
@@ -1213,7 +1242,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     {id:15,name:'肠壁拉锯',map:'gut',duration:270,bossAt:95,targets:2,lords:['boss_cdiff','boss'],bossHp:2950,affixes:['再生 · 厚甲','迅捷'],reinforce:{at:175,kind:'boss_crypto',hp:2800,affix:'裂变护卫'},enemyHp:2.14,enemySpeed:1.19,contact:1.38,captainAt:46,captainStep:22,resistant:.29,formationStep:23,spawnBoost:1.60},
     {id:16,name:'屏障终夜',map:'brain',duration:300,bossAt:105,targets:2,lords:['boss_biofilm','boss_crypto'],bossHp:3250,affixes:['厚甲 · 裂变护卫','迅捷 · 再生'],reinforce:{at:185,kind:'boss',hp:3400,affix:'迅捷 · 厚甲'},enemyHp:2.25,enemySpeed:1.20,contact:1.42,captainAt:45,captainStep:21,resistant:.30,formationStep:22,spawnBoost:1.65}
   ];
-  var gates={actin:1,acid:1,ros:2,igg:2,ctl:3,c3:3,turret:4,ifn:3,mhc:4,mist:3,pulse:3,veil:3};
+  var gates={basic:1,haste:3,actin:1,acid:1,ros:2,igg:2,ctl:3,c3:3,turret:4,ifn:3,mhc:4,mist:3,pulse:3,veil:3};
   function configure(g,mode,stage,map){
     var s=stages[stage-1]||stages[0],endless=mode==='endless';
     g.mode=endless?'endless':'campaign';g.stage=s.id;g.duration=g.goal=endless?0:s.duration;
@@ -1234,7 +1263,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(key==='ros'||key==='acid')return g.hero.mode==='cargo'||g.hero.mode==='nets';
     return true;
   }
-  function skillCap(g,k){return !D.actives[k]&&k!=='ifn'&&k!=='mhc'&&g.mode==='endless'&&g.time>=120?5:3;}
+  function skillCap(g,k){return !D.actives[k]&&k!=='ifn'&&k!=='mhc'&&k!=='basic'&&k!=='haste'&&g.mode==='endless'&&g.time>=120?5:3;}
   function recipeGroups(recipe){return [[recipe.needs[0]],recipe.alternate?[recipe.needs[1],recipe.alternate]:[recipe.needs[1]]];}
   function recipeAllowed(g,key){
     return tier(g)>=(key==='synapse'?4:3)&&recipeGroups(D.supers[key]).every(function(group){
@@ -1248,9 +1277,9 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   }
   function skillValue(g,k,level){return window.DisplayTier.tierDesc(k,level,g.hero);}
   var pools={
-    skin:[['strepto',2],['clostrid',6],['acineto',7]],
-    lung:[['tb',4],['ecoli',4],['strepto',2],['pylori',5],['candida',5],['cmv',6]],
-    gut:[['salmonella',5],['ecoli',4],['pylori',5],['candida',5],['clostrid',6]],
+    skin:[['strepto',2],['malassezia',3],['clostrid',6],['acineto',7]],
+    lung:[['moraxella',4],['tb',4],['ecoli',4],['strepto',2],['pylori',5],['candida',5],['cmv',6]],
+    gut:[['campy',6],['salmonella',5],['ecoli',4],['pylori',5],['candida',5],['clostrid',6]],
     brain:[['meningo',7],['acineto',7],['cmv',6],['candida',5]]
   };
   function spawnKind(g){
@@ -1500,7 +1529,11 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     profile.stamps=(Array.isArray(raw.stamps)?raw.stamps:[]).filter(function(k){return D.achievements[k];});
     profile.seen=Array.isArray(raw.seen)?raw.seen:[];
     profile.relics=owned((Array.isArray(raw.relics)?raw.relics:[]).filter(function(id){return typeof id==='string';}),D.relics,null).filter(Boolean);
-    profile.equippedRelic=profile.relics.indexOf(raw.equippedRelic)>=0?raw.equippedRelic:null;
+    var equipped=Array.isArray(raw.equippedRelics)?raw.equippedRelics:[raw.equippedRelic];
+    profile.equippedRelics=equipped.filter(function(id,i){
+      return profile.relics.indexOf(id)>=0&&equipped.indexOf(id)===i;
+    }).slice(0,D.relicSlotCap);
+    profile.equippedRelic=profile.equippedRelics[0]||null;
     profile.cleared=Math.min((window.Campaign&&window.Campaign.stages.length)||12,counter(raw.cleared));
     profile.culture={};
     Object.keys(culture).forEach(function(k){profile.culture[k]=Math.min(culture[k].values.length-1,counter(raw.culture&&raw.culture[k]));});
@@ -1562,19 +1595,26 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(!deferSave)save();
     return true;
   }
-  function equipRelic(id){
-    if(id!==null&&profile.relics.indexOf(id)<0)return false;
-    if(profile.equippedRelic!==id){profile.equippedRelic=id;save();}
-    return true;
+  function equipRelic(id,remove,replaceAt){
+    var list=profile.equippedRelics,index=list.indexOf(id);
+    if(id===null)list.length=0;
+    else if(profile.relics.indexOf(id)<0)return false;
+    else if(remove){if(index<0)return false;list.splice(index,1);}
+    else if(index>=0)return true;
+    else if(replaceAt!=null){
+      if(!Number.isInteger(replaceAt)||!list[replaceAt])return false;
+      list[replaceAt]=id;
+    }else if(list.length<D.relicSlotCap)list.push(id);
+    else return false;
+    profile.equippedRelic=list[0]||null;save();return true;
   }
   function value(key){return culture[key].values[profile.culture[key]];}
   function prepareRun(g){
     g.relics=[];g.relicDrops=[];g.relicState={};g.pendingRelicDrop=null;g.newRelics=[];g.relicBonusAtp=0;
-    var relic=profile.equippedRelic;
-    if(D.relics[relic]){
+    profile.equippedRelics.forEach(function(relic){
       g.relics.push({id:relic,level:1});
       g.relicState[relic]=relic==='biofilm_tendrils'?D.relics[relic].levels[0].cooldown:0;
-    }
+    });
     g.attackBonus=value('power');g.guardBonus=value('guard');g.coolBonus=value('recovery');
     g.bonusHP=value('membrane');g.magnetBonus=value('receptor');
     g.rerollLimit=Math.max(window.Campaign.canReroll(g)?1:0,value('reserve'));g.rerollsUsed=0;
@@ -1721,6 +1761,8 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     var ratio=height/s.height,loaded=scalars(s);
     ['v','height','bossIndex','coaching'].forEach(function(k){delete loaded[k];});
     Object.assign(g,loaded);
+    if([1,1.5,2].indexOf(g.timeScale)<0)g.timeScale=1;
+    if(typeof g.eetY==='number')g.eetY*=ratio;
     if(s.waveClock==null){
       g.waveClock=s.time;
       if(g.mode==='campaign'&&g.stage<=5){
@@ -1816,7 +1858,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(g.memoryClears===12){g.memoryClears=0;ops.orb(at.x,at.y,5,true);}
   }
   function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
-  function normal(e){return !e.bossSerial&&!e.coreFor&&['staph','pneumo','rod','strepto','salmonella','meningo','clostrid'].indexOf(e.kind)>=0;}
+  function normal(e){return !e.bossSerial&&!e.coreFor&&['staph','pneumo','rod','strepto','salmonella','meningo','clostrid','moraxella','campy'].indexOf(e.kind)>=0;}
   function nearest(list,at,test){
     var found=null,best=Infinity;
     list.forEach(function(e){
@@ -1877,7 +1919,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       eventSchedule:[45,90,135],nextEventIdx:0,lastEvent:'',antibioticWaveAt:0,wavePending:false,survivedAntibiotic:false,vaccineTested:false,
       phages:[],phageKills:0,fullBounces:0,pneumoStreak:0,bestPneumoStreak:0,fullDeath:false,ateProbiotic:false,
       fibrinNets:[],nextFibrin:20,nextBreath:15,windUntil:0,windDir:-1,bifidos:[],nextBifido:8,hearts:[],barrier:100,
-      netEnergy:0,netUntil:0,netTick:0,netTicks:0,netX:null,netY:null,laserIn:0,army:[],armyCap:0,summonIn:0,delayedC3:[],rays:[],
+      timeScale:1,netEnergy:0,netUntil:0,netTick:0,netTicks:0,netX:null,netY:null,laserIn:0,army:[],armyCap:0,summonIn:0,delayedC3:[],rays:[],
       relics:[],relicDrops:[],relicState:{},relicLinks:[],pendingRelicDrop:null,relicBonusAtp:0,newRelics:[]});
     g.p.hp=g.hero.hp;
     var count=1+Math.floor(Math.random()*2);g.phageSchedule=[];
@@ -1952,6 +1994,14 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     });
   }
   function enemyTraits(g,e,dt,ops){
+    if(e.kind==='malassezia'&&!e.cloned&&!e.budded&&e.age>=6){
+      e.budded=true;
+      var bud=ops.spawn('malassezia',e.x+12*Math.cos(e.angle),e.y+12*Math.sin(e.angle));
+      if(bud){
+        bud.cloned=true;bud.r=7;bud.hp=bud.max=Math.ceil(bud.max*.4);bud.speed*=1.5;
+        ops.fx('ring',e.x,e.y,23,'#ffbf83');
+      }
+    }
     if(e.kind==='candida' && !e.hypha && e.age>=8){e.hypha=true;e.r=19;ops.fx('ring',e.x,e.y,23,'#f8bade');}
     if(e.kind!=='ecoli'||e.supplyFor)return;
     var t=e.partner;
@@ -1962,6 +2012,18 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(e.partner){e.linkTime+=dt;if(e.linkTime>=2.5){
       t=e.partner;t.resistant=true;t.hp*=2;t.max*=2;e.partner=null;e.linkTime=0;ops.fx('ring',t.x,t.y,23,'#c39cff');
     }}
+  }
+  function pursuit(g,e){
+    var heading=Math.atan2(g.p.y-e.y,g.p.x-e.x);
+    if(e.kind==='campy'){
+      e.angle=heading+(dist(e,g.p)>65?.94*Math.sin(e.age*5):0);
+      return 1;
+    }
+    // Both dashes keep the heading shown by the warning, even if the player dodges.
+    var phase=e.age%3.6;
+    if(phase<2.25){e.angle=heading;return 1;}
+    if(phase<2.8)return .15;
+    return phase<3.08||phase>=3.32?3.4:.12;
   }
   function alkali(g,e){return nearby(g,e,38).some(function(v){return !v.dead&&v.kind==='pylori'&&dist(v,e)<=38;});}
   function cargoDuration(g,v){
@@ -2021,6 +2083,53 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   function netOrigin(g){return {x:g.netX!=null?g.netX:g.p.x,y:g.netY!=null?g.netY:g.p.y};}
   function inNet(g,e){return !e.dead&&dist(e,netOrigin(g))<=netRadius+e.r;}
   function armyInterval(kind){return kind==='ctl'?1.55:1.05;}
+  // This third orbit is derived from simulation time, including on resume.
+  function escort(g){
+    var mast=g.heroId==='baso';
+    if(!mast&&!(g.levels.turret>=2))return null;
+    var a=g.time*.89+1.1;
+    return {kind:mast?'mast':'baso',x:g.p.x+68*Math.cos(a),y:g.p.y+68*Math.sin(a)};
+  }
+  function localHistamine(g,at,ops){
+    var radius=86,height=ops.height();
+    g.enemies.slice().forEach(function(e){
+      var d=dist(e,at);
+      if(e.dead||d>radius+e.r)return;
+      var special=e.bossSerial||e.elite||e.captain||e.mirrorFor||e.coreFor||e.supplyFor;
+      var rank=special?'S':(D.species[e.kind]||{}).danger;
+      if(rank==='B')ops.damage(e,18);
+      if(rank==='A')e.hp*=.75;
+      if(e.dead)return;
+      var a=Math.atan2(e.y-at.y,e.x-at.x),push=rank==='S'?e.r:26;
+      e.x=bounded(e.x+push*Math.cos(a),e.r,W-e.r);
+      e.y=bounded(e.y+push*Math.sin(a),e.r,height-e.r);e.hurt=.12;
+    });
+    rebuildGrid(g,height);
+    ops.fx('ring',at.x,at.y,radius,'#ffb0e5',.52);
+    ops.float('局部组胺',at.x,at.y-12,'#ffb0e5');
+  }
+  function secreteIgE(g,f){
+    var guard=escort(g);
+    if(!guard||g.igeNext>g.time||g.shots.length>=239||Math.random()>=.24)return;
+    var mast=guard.kind==='mast',player=mast&&g.actUntil1>g.time&&!g.igeUsed;
+    if(!mast&&(!(g.guardUntil>g.time)||g.guardUsed))return;
+    var receiver=player?'player':guard.kind;
+    g.shots.push({kind:'ige',receiver:receiver,x:f.x,y:f.y,life:1.6,speed:310,a:0});
+    g.igeNext=g.time+3;
+  }
+  function moveIgE(g,s,dt,ops){
+    var at=s.receiver==='player'?g.p:escort(g);
+    if(!at){s.life=0;return;}
+    s.a=Math.atan2(at.y-s.y,at.x-s.x);
+    if(dist(at,s)>s.speed*dt+9){s.x+=Math.cos(s.a)*s.speed*dt;s.y+=Math.sin(s.a)*s.speed*dt;return;}
+    s.life=0;
+    if(s.receiver==='mast'){localHistamine(g,at,ops);return;}
+    var hero=s.receiver==='player',key=hero?'actUntil1':'guardUntil',used=hero?'igeUsed':'guardUsed';
+    if(g[used]||!(g[key]>g.time))return;
+    g[key]=g.time+(g[key]-g.time)*.5;g[used]=true;
+    ops.float('IgE · 冷却减半',at.x,at.y-16,'#ffdf8a');
+    ops.fx('ring',at.x,at.y,24,'#ffdf8a');
+  }
   function heroTick(g,dt,ops){
     var p=g.p;
     if(g.hero.mode==='nets'){
@@ -2035,11 +2144,14 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
         }
       }
     }
-    if(g.hero.mode==='granule'){
+    if(g.hero.mode==='granule'||g.hero.mode==='eosin'){
       g.laserIn=Math.max(0,g.laserIn-dt/D.cooldownScale(g.levels));
       if(!g.laserIn){
         var aim=ops.nearest(p,null,270+22*g.levels.actin);
-        if(aim){ops.shot('granule',p,aim,16);g.laserIn=.6;}
+        if(aim){
+          var eos=g.hero.mode==='eosin';
+          ops.shot(eos?'eosin':'granule',p,aim,D.basicPower(g,eos?14:16));g.laserIn=.6;
+        }
       }
     }
     if(g.hero.mode==='laser'){
@@ -2053,16 +2165,20 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       if(!g.laserIn&&tar){
           var weak=D.infected(tar.kind)||tar.hypha,theta=Math.atan2(tar.y-p.y,tar.x-p.x);
           g.laserIn=.6;window.ActiveSkills.fireRay(g,weak?'nk_crit':'nk',tar,theta);
-          ops.damage(tar,16*(weak?3+.1*(g.levels.ifn||0):1),false,theta,null,weak?'weakBeam':'beam');
+          ops.damage(tar,D.basicPower(g,16)*(weak?3+.1*(g.levels.ifn||0):1),false,theta,null,weak?'weakBeam':'beam');
           // Secondary rays never stack on the primary target.
           var secondary=nearby(g,p,reach).filter(function(e){return !e.dead&&e!==tar&&dist(p,e)<=reach;});
           secondary.sort(function(a,b){return dist(p,a)-dist(p,b);});
           secondary.slice(0,2).forEach(function(e){
             var a=Math.atan2(e.y-p.y,e.x-p.x);
-            window.ActiveSkills.fireRay(g,'nk',e,a);ops.damage(e,10,false,a,null,'beam');
+            window.ActiveSkills.fireRay(g,'nk',e,a);ops.damage(e,D.basicPower(g,10),false,a,null,'beam');
           });
           if(weak)ops.float('突触暴击',tar.x,tar.y-tar.r,'#ffda86');
       }
+    }
+    var guard=escort(g);
+    if(guard&&guard.kind==='baso'&&!(g.guardUntil>g.time)&&ops.nearest(guard,null,86)){
+      localHistamine(g,guard,ops);g.guardUntil=g.time+D.actives.histamine.cd;g.guardUsed=false;
     }
     var summoner=g.hero.mode==='summon';
     if(summoner||g.levels.ctl||g.levels.turret){
@@ -2080,6 +2196,10 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
             if(target){
               var power=k==='ctl'?8+3*g.levels.ctl:6+g.levels.turret;
               if(!summoner&&k==='ctl')power=(15+8*n+(D.infected(target.kind)?18:0))/Math.sqrt(n);
+              if(k==='turret'){
+                if(summoner&&i<2)power=D.basicPower(g,power);
+                secreteIgE(g,f);
+              }
               ops.shot(k==='ctl'?'ctl':'igg',f,target,power);f.cool=cooldown;
             }}
         }
@@ -2098,6 +2218,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(armoredCaptain(e))return;
     var isVirus=e.kind==='virus';
     ops.kill(e);
+    if(g.levels.basic)ops.area(e,42,4*g.levels.basic,'#ffc682');
     if(!isVirus){
       g.netKills++;ops.storm(1);
       if(g.netKills%4===0){
@@ -2107,7 +2228,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     }
     var late=g.mode==='endless'&&g.time>=240;
     var charge=isVirus?2:late?(g.time>=360?4:5):7;
-    if(g.time>=g.netUntil)g.netEnergy=Math.min(100,g.netEnergy+charge);
+    if(g.time>=g.netUntil)g.netEnergy=Math.min(100,g.netEnergy+charge/D.activeScale(g.levels));
     g.p.hp=Math.min(g.hero.hp,g.p.hp+(isVirus?.4:1.2));
 
   }
@@ -2148,9 +2269,15 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     var id=D.bossRelicMap[e.kind],relic=D.relics[id];
     if(!relic||!e.bossSerial||e.elite||e.mirrorFor||e.coreFor)return;
     var x=bounded(e.x,26,W-26),y=bounded(e.y,44,ops.height()-44),a=Math.random()*TAU;
-    g.relicDrops.push({id:id,bossKind:e.kind,x:x,y:y,dx:Math.cos(a)*42,dy:Math.sin(a)*42,age:0,life:45});
-    ops.fx('ring',x,y,52,relic.accent,.65);
-    ops.notice('首领遗物掉落 · '+relic.name,4);
+    var profile=window.PatrolProfile,others=profile?profile.data.relics.filter(function(k){return k!==id;}):[];
+    var bonus=others.length?others[Math.floor(Math.random()*others.length)]:null;
+    function drop(key,px,angle){
+      g.relicDrops.push({id:key,bossKind:e.kind,x:px,y:y,dx:Math.cos(angle)*42,dy:Math.sin(angle)*42,age:0,life:45});
+      ops.fx('ring',px,y,52,D.relics[key].accent,.65);
+    }
+    drop(id,x,a);
+    if(bonus)drop(bonus,x+(x>W/2?-42:42),a+Math.PI);
+    ops.notice('首领遗物掉落 · '+relic.name+(bonus?' + '+D.relics[bonus].short:''),4);
   }
   function rememberRelic(g,id,ops){
     var profile=window.PatrolProfile;
@@ -2534,7 +2661,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     return ids;
   }
   function levelUp(g){if(g.event&&g.event.id==='stayup'&&g.time<g.event.until){g.nightLevels=(g.nightLevels||0)+1;if(g.nightLevels>=2)g.nightStamp=true;}}
-  window.PatrolRules={relicLevel:relicLevel,relicSpeed:relicSpeed,relicMagnet:relicMagnet,relicGroundSpeed:relicGroundSpeed,relicToxinDamage:relicToxinDamage,
+  window.PatrolRules={pursuit:pursuit,escort:escort,moveIgE:moveIgE,relicLevel:relicLevel,relicSpeed:relicSpeed,relicMagnet:relicMagnet,relicGroundSpeed:relicGroundSpeed,relicToxinDamage:relicToxinDamage,
     spawnRelicDrop:spawnRelicDrop,collectRelicDrop:collectRelicDrop,replaceRelic:replaceRelic,salvageRelic:salvageRelic,
     relicDropsTick:relicDropsTick,relicDefense:relicDefense,relicAfterHit:relicAfterHit,relicTick:relicTick,prismHit:prismHit,prismTarget:prismTarget,
     netRadius:netRadius,inNet:inNet,armyInterval:armyInterval,onRemoval:onRemoval,bossDefense:bossDefense,levelUp:levelUp,bossAction:bossAction,phaseImpact:phaseImpact,countClear:countClear,waveCleared:waveCleared,config:config,occupancy:occupancy,tally:tally,event:event,clocks:clocks,phages:phages,fibrin:fibrin,
@@ -2545,7 +2672,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
 ;
 (function(){
   'use strict';
-  var tau=Math.PI*2, hues={macrophage:'#69efd4',neutrophil:'#f0ead0',nk:'#bbacff',dc:'#ffcba3',baso:'#efadff'};
+  var tau=Math.PI*2, hues={macrophage:'#69efd4',neutrophil:'#f0ead0',nk:'#bbacff',dc:'#ffcba3',baso:'#efadff',eos:'#ff9871',mast:'#ff92b6'};
   function dot(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill();}
   function line(c,x,y,u,v,color,width){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=width;c.stroke();}
   function contour(c,n,r,wiggle){c.beginPath();for(var i=0;i<n;i++){var a=i*tau/n,d=r*(1+wiggle*Math.sin(i*3));if(i)c.lineTo(Math.cos(a)*d,Math.sin(a)*d);else c.moveTo(d,0);}c.closePath();}
@@ -2610,10 +2737,30 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     trace(c,'M-9.6 2.8 Q-7.3 -3 -4.2 -2.6 M-1.4 -.4 Q2.5 4.6 5 1 M7.4 -4.4 Q8 -7.6 10 -6.5','#f3dff9',.55);
     trace(c,'M-5 -1.6 Q-1.7 -2.2 .7 .5 M5.4 1.8 Q7 .2 7.2 -2.5','#7854a5',.59);
   }
-  var organKinds=['strepto','salmonella','meningo','clostrid','cmv','acineto','boss_cdiff','boss_crypto','boss_biofilm'];
+  var organKinds=['malassezia','moraxella','campy','strepto','salmonella','meningo','clostrid','cmv','acineto','boss_cdiff','boss_crypto','boss_biofilm'];
   function organSpecimen(c,k){
     var i,a,x,y;
-    if(k==='strepto'){
+    if(k==='malassezia'){
+      stainedMembrane(c,'M-11 -1 C-11 -9 -3 -11 3 -7 Q8 -4 6 1 C5 8 -2 11 -8 6 Q-11 4 -11 -1Z',9,'#ffe8b4','#e78b48','#93493f',523);
+      spore(c,-3,1,4.8,4.1,'#fff1bd','#f7b877','#9f513c');
+      trace(c,'M-9 -2 Q-8 -8 -2 -7 M-7 6 Q-3 8 1 6','#ffdf9a',.68);
+      for(i=0;i<9;i++){
+        a=i*tau/9;dot(c,-2.5+6*Math.cos(a),6*Math.sin(a),.4+noise(i)*.34,'#ffea9a');
+      }
+    }else if(k==='moraxella'){
+      for(i=0;i<2;i++){
+        c.save();if(i)c.rotate(Math.PI);
+        stainedMembrane(c,'M.8 -5 Q5 -9 9 -5 C14 1 10 8 5 7 Q1 7 .7 4 Q2 0 .8 -5Z',7,'#d5f9ff','#509af3','#253873',611+i*113);
+        trace(c,'M2 -4 Q6 -7 9 -3 M3.2 -2 Q6 1 3.5 4','#b7eaff',.64);
+        gel(c,6,.3,2.5,'#bbf7ff','#4655bc');dot(c,6.8,-1,.65,'#e2fcff');
+        c.restore();
+      }
+    }else if(k==='campy'){
+      trace(c,'M-10 3 Q-14 5 -14 1 T-17 -2 M10 3 Q14 6 15 2 T17 0','#9af9ce',.45);
+      stainedMembrane(c,'M-12 2 Q-8 -10 0 -3 Q8 -10 12 2 C13 5 10 6 8 3 Q5 -2 2 2 Q0 5 -2 2 Q-5 -2 -8 3 C-10 6 -13 5 -12 2Z',6,'#baffd9','#32d7a2','#12625d',719);
+      trace(c,'M-10 1 Q-6 -6 0 -.8 Q6 -6 10 1','#dbffe0',.68);
+      for(i=-2;i<=2;i++)dot(c,i*4,1.25-3*Math.abs(i%2),.63,'#b4ffd6');
+    }else if(k==='strepto'){
       for(i=0;i<5;i++){x=-9+i*4.3;y=Math.sin(i*.95)*2;
         gel(c,x,y,2.8+i*.17,'#ffbf99','#bc5054');dot(c,x-.8,y-.7,.55,'#fff4d5');}
     }else if(k==='salmonella'){
@@ -2669,6 +2816,8 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   var palettes={
     neutrophil:{edge:'#cffffc',rim:'#5dabb4',inside:'#5c8390',core:'#81acb3',nucleus:'#594c83',speck:'#b7a5d8'},
     nk:{edge:'#f2ddff',rim:'#a190f4',inside:'#433064',core:'#776299',nucleus:'#383060',speck:'#9e8bdf'},
+    eos:{edge:'#ffe6c0',rim:'#ff8958',inside:'#b4523b',core:'#ffa678',nucleus:'#562d63',speck:'#ff9772'},
+    mast:{edge:'#ffe0e7',rim:'#eb65a4',inside:'#893968',core:'#e482b8',nucleus:'#572660',speck:'#ffaed0'},
     baso:{edge:'#ffe5ff',rim:'#ce8df5',inside:'#5e347b',core:'#ab7cc6',nucleus:'#452260',speck:'#f8b2ff'},
     dc:{edge:'#ffdfa4',rim:'#f1a665',inside:'#6b4945',core:'#b37b5c',nucleus:'#504256',speck:'#b3a0b7'}
   };
@@ -2789,6 +2938,18 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       c.beginPath();c.moveTo(-.35,-.15);c.bezierCurveTo(-.17,.38,.05,.38,.35,-.12);
       c.strokeStyle=primed?'#ffe2eb':'#ba9bbc';c.lineWidth=.06;c.stroke();
       lobes.forEach(function(v,j){kernel(c,cv,v[0]+lagX*j*.22,v[1]+Math.sin(t*1.4+j)*.018+lagY*j*.18,v[2],v[3],v[4]);});c.restore();
+    }else if(k==='eos'||k==='mast'){
+      for(i=0;i<55;i++){
+        a=i*2.4+t*.045;var radius=.87*Math.sqrt((i+.5)/55);
+        xx=Math.cos(a)*radius;yy=Math.sin(a)*radius;
+        dot(c,xx,yy,.068+.024*noise(i),k==='mast'?'#9d225c':i%3?'#e94522':'#ff8c35');
+        dot(c,xx-.018,yy-.022,.031,k==='mast'?'#ffc6e3':'#ffe3a2');
+      }
+      if(k==='mast')kernel(c,cv,.03,.04,.38,.41,.5);
+      else{
+        line(c,-.24,.06,.24,-.04,p.nucleus,.10);
+        kernel(c,cv,-.34+lagX,-.04,.27,.44,-.34);kernel(c,cv,.34+lagX,.04,.27,.44,-.34);
+      }
     }else if(k==='baso'){
       kernel(c,cv,-.27,-.08,.36,.55,-.48);kernel(c,cv,.28,.08,.38,.51,-.48);
       for(i=0;i<56;i++){
@@ -2840,7 +3001,35 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     c.restore();
     if(g.beamAt!=null&&t-g.beamAt<1.2){var x=(t-g.beamAt)/1.2*(w+80)-40,glo=c.createLinearGradient(x-35,0,x+35,0);glo.addColorStop(0,'rgba(132,255,229,0)');glo.addColorStop(.58,'rgba(193,255,242,.65)');glo.addColorStop(1,'rgba(132,255,229,0)');c.fillStyle=glo;c.fillRect(x-35,0,70,h);}
   }
+  function eosinNet(c,g){
+    var life=g.eetUntil-g.time;
+    c.save();c.translate(g.eetX,g.eetY);
+    c.globalAlpha=Math.min(1,life*3);
+    dot(c,0,0,94,'rgba(255,123,74,.09)');
+    c.beginPath();c.arc(0,0,94,0,tau);c.clip();
+    for(var j=0;j<3;j++){
+      c.rotate(tau/3);
+      for(var i=-3;i<=3;i++){
+        var y=i*25,wave=8*Math.sin(g.time*2+i*2+j);
+        c.beginPath();c.moveTo(-96,y);
+        c.bezierCurveTo(-46,y-21+wave,38,y+21+wave,96,y);
+        c.strokeStyle=j===0?'rgba(255,231,176,.50)':'rgba(255,151,107,.38)';c.lineWidth=1.15;c.stroke();
+        dot(c,0,y+.75*wave,1.6,'#ffb280');
+      }
+    }
+    c.strokeStyle='#ffb892';c.lineWidth=2;c.beginPath();c.arc(0,0,93,-tau/4,tau*(life/4-.25));c.stroke();
+    c.restore();
+  }
   function extras(c,g,h){
+    if(g.eetUntil>g.time)eosinNet(c,g);
+    var guard=window.PatrolRules.escort(g);
+    if(guard){
+      hero(c,guard.kind,guard.x,guard.y,10,g.time);
+      if(guard.kind==='baso'&&g.guardUntil>g.time){
+        c.beginPath();c.arc(guard.x,guard.y,12,-tau/4,tau*(.75-(g.guardUntil-g.time)/18));
+        c.strokeStyle='#ffdda9';c.lineWidth=1.5;c.stroke();
+      }
+    }
     g.phages.forEach(function(f){c.save();c.translate(f.x,f.y);special(c,'phage',11,g.time);c.restore();});
     g.bifidos.forEach(function(b){c.save();c.translate(b.x,b.y);special(c,'bifido',10,g.time);c.restore();});
     g.hearts.forEach(function(v){gel(c,v.x,v.y,5,'#f1ffd6','#69c677');});
@@ -3270,6 +3459,25 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       if(!mask){mask=surface(cv.width);var mc=mask.getContext('2d');mc.drawImage(cv,0,0);mc.globalCompositeOperation='source-in';mc.fillStyle='#fff';mc.fillRect(0,0,mask.width,mask.height);sprites[maskKey]=mask;}
       c.save();c.globalAlpha=.65*hurt;c.drawImage(mask,-edge,-edge,edge*2,edge*2);c.restore();
     }
+    if(k==='malassezia'&&!e.cloned&&!e.budded){
+      var growth=typeof e.age==='number'?Math.min(1,e.age/6):.85;
+      var budR=r*(.21+.28*growth),budX=.44*r+budR*.8,budY=-r*.38;
+      dot(c,budX,budY,budR,glow(c,budX,budY,budR,['#fff7d4','#ffba5b','#ae5c47']));
+      ring(c,budX,budY,budR,'#ffe5a8',.8);
+      dot(c,budX-.25*budR,budY-.3*budR,.2*budR,'#ffffdd');
+      if(e.age>0)ring(c,0,0,r+2,'#ffb472',1.3,-Math.PI/2,-Math.PI/2+TAU*growth);
+    }
+    if(k==='moraxella'&&e.age%3.6>=2.25){
+      var warning=e.age%3.6<2.8;
+      if(warning){
+        line(c,r,0,r+46,0,'rgba(145,228,255,.62)',1);
+        for(var m=0;m<2;m++){
+          var tip=r+38+8*m;
+          line(c,tip-4,-4,tip,0,'#bcf7ff',1.2);line(c,tip-4,4,tip,0,'#bcf7ff',1.2);
+        }
+      }else line(c,-r*2.1,0,-r*.65,0,'rgba(110,197,255,.56)',2.6);
+      ring(c,0,0,r+1,'rgba(151,235,255,.8)',1.2);
+    }
     if(k==='latent'){
       c.globalAlpha=.60+.36*Math.sin(t*9);
       for(var j=0;j<3;j++){var cx=Math.cos(j*2.1)*r*.29,cy=Math.sin(j*2.1)*r*.27;
@@ -3402,7 +3610,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(preview==='macrophage')cell(c,x,y,r,t*.55,.04,.42,false,[],true);
     else Art.hero(c,preview,x,y,r,t);
     var profile=window.PatrolProfile&&window.PatrolProfile.data;
-    if(profile&&D.relics[profile.equippedRelic])Art.relicWearables(c,x,y,r,t,[{id:profile.equippedRelic,level:1}]);
+    if(profile)Art.relicWearables(c,x,y,r,t,profile.equippedRelics.map(function(id){return {id:id,level:1};}));
   }
   function net(c,v) {
     c.save();c.translate(v.x,v.y);c.strokeStyle='rgba(231,242,225,.47)';c.lineWidth=.8;
@@ -3492,6 +3700,15 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       if(k==='veil'){c.beginPath();c.moveTo(20,7);c.lineTo(31,12);c.quadraticCurveTo(30,26,20,33);c.quadraticCurveTo(10,26,9,12);c.closePath();stroke(c,'#91ecf1',2);line(c,15,20,25,20,'#dcfff2',2);line(c,20,15,20,25,'#dcfff2',2);}return;
     }
     if(k==='rally'){Art.hero(c,'dc',20,20,9,1);return;}
+    if(k==='eet'||k==='mast'){Art.hero(c,k==='eet'?'eos':'mast',20,20,15,1);return;}
+    if(k==='basic'){
+      ring(c,x,y,12,'#ff926f',1.6);ring(c,x,y,6,'#ffe0a6',2);dot(c,x,y,2,'#fff2dd');
+      line(c,x,y,33,7,'#ffbd67',2.5);line(c,26,7,33,7,'#ffbd67',2);line(c,33,7,33,14,'#ffbd67',2);return;
+    }
+    if(k==='haste'){
+      ring(c,x,y,12,'#72e0dc',2,-1.6,4.15);line(c,x,y,x,11,'#dcfff5',2);line(c,x,y,27,23,'#dcfff5',2);
+      line(c,14,10,10,9,'#72e0dc',2);line(c,14,10,13,15,'#72e0dc',2);return;
+    }
     if(k==='histamine'){Art.hero(c,'baso',20,20,14,1);return;}
     if(k==='turret'){
       dot(c,x,y,10,glow(c,x,y,10,['#fff4cb','#f6c671','#a45e23']));
@@ -3578,6 +3795,15 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     g.shots.forEach(function(v){
       if(v.kind==='matrix'){line(c,v.x,v.y,v.x-9*Math.cos(v.a),v.y-9*Math.sin(v.a),'#b0e7d3',1.5);
         antibody(c,v.x,v.y,5.5,v.a,'#fff0ad');}
+      else if(v.kind==='ige'){
+        dot(c,v.x,v.y,8,'rgba(252,96,182,.3)');antibody(c,v.x,v.y,7,v.a,'#ffafd9');
+      }
+      else if(v.kind==='eosin'){
+        for(var n=0;n<3;n++){
+          var x=v.x-n*5*Math.cos(v.a),y=v.y-n*5*Math.sin(v.a);
+          dot(c,x,y,4-n,'#ff7842');dot(c,x-.6,y-.7,2-n*.6,'#ffedac');
+        }
+      }
       else if(v.kind==='granule'){
         line(c,v.x,v.y,v.x-9*Math.cos(v.a),v.y-9*Math.sin(v.a),'rgba(204,133,255,.7)',3);
         dot(c,v.x,v.y,3.5,'#bb76ed');dot(c,v.x,v.y,1.8,'#fff2ff');
@@ -3796,7 +4022,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   function sealCanvas(cv,key,earned){
     cv.width=cv.height=112;stamp(cv.getContext('2d'),key,56,56,54,earned);
   }
-  var encounterStage={staph:1,pneumo:2,rod:2,latent:3,phage:3,tb:4,ecoli:4,pylori:5,candida:5,boss:5,bifido:6,strepto:2,salmonella:6,meningo:7,clostrid:6,cmv:7,acineto:7,boss_cdiff:6,boss_crypto:7,boss_biofilm:8};
+  var encounterStage={malassezia:3,moraxella:4,campy:6,staph:1,pneumo:2,rod:2,latent:3,phage:3,tb:4,ecoli:4,pylori:5,candida:5,boss:5,bifido:6,strepto:2,salmonella:6,meningo:7,clostrid:6,cmv:7,acineto:7,boss_cdiff:6,boss_crypto:7,boss_biofilm:8};
   function habitat(k){
     var stage=encounterStage[k];return '第 '+stage+' 关 · '+D.maps[window.Campaign.stages[stage-1].map].short;
   }
@@ -3859,6 +4085,18 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
 
     cells: [
       {
+        heroIcon: 'eos',
+        name: '嗜酸性粒细胞（Eosinophil）',
+        meta: '双叶核 · 橙红色颗粒',
+        body: '中间像一副眼镜的两团紫色结构，是一个细胞核的两叶。周围的橙红色颗粒储存着多种蛋白。释放到细胞外后，这些蛋白可以损伤寄生虫，也可能伤及附近组织。嗜酸性粒细胞还参与过敏性炎症。'
+      },
+      {
+        skillIcon: 'mast',
+        name: '肥大细胞（Mast cell）',
+        meta: '驻留组织 · 颗粒中储存组胺',
+        body: '在皮肤、呼吸道和消化道等处，肥大细胞能快速释放组胺。它和血液中的嗜碱性粒细胞都能通过表面的高亲和力受体结合 IgE，却是两类不同的细胞。'
+      },
+      {
         heroIcon: 'baso',
         name: '嗜碱性粒细胞（Basophil）',
         meta: '深紫色颗粒 · 组胺与过敏反应',
@@ -3903,6 +4141,9 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     ],
 
     microbes: [
+      {speciesIcon:'malassezia',name:'糠秕马拉色菌',meta:'Malassezia furfur · 皮肤上的酵母',body:'马拉色菌是真菌，也是正常皮肤菌群的一员。看橙色细胞边上那颗小球，图里画的是正在出芽的酵母。游戏用橙环为出芽倒计时。'},
+      {speciesIcon:'moraxella',name:'卡他莫拉菌',meta:'Moraxella catarrhalis · 成对的球菌',body:'两颗蓝色小球挨在一起，表现的是双球菌形态。卡他莫拉菌可定居在人的上呼吸道。游戏里它会在肺泡关卡登场，亮起蓝光后连冲两次。'},
+      {speciesIcon:'campy',name:'空肠弯曲菌',meta:'Campylobacter jejuni · 弯曲杆菌',body:'空肠弯曲菌的菌体细长弯曲，显微镜下能看到逗号形、S 形或海鸥展翅般的轮廓。图中选用海鸥形，方便在肠道关卡一眼认出它。'},
       {speciesIcon:'strepto',name:'珠链与双球',meta:'化脓性链球菌 · 脑膜炎奈瑟菌',body:'化脓性链球菌常排成链。脑膜炎奈瑟菌常见凹面相对的成对球菌。游戏把这两种形态分别画成珊瑚色珠链与咖啡豆形双球。'},
       {speciesIcon:'boss_cdiff',name:'芽孢与荚膜',meta:'艰难梭菌 · 新型隐球菌',body:'芽孢是部分细菌的休眠形态，艰难梭菌能形成芽孢。新型隐球菌属于真菌，其酵母样细胞外有多糖荚膜。巨兽身边的三颗倒计时子核与母体的镜像是关卡里的战斗机关。'},
       {
@@ -3939,6 +4180,30 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
 
     truth: [
       {
+        title: '看到出芽和双球就要躲开吗？',
+        speciesIcon: 'malassezia',
+        myth: '酵母六秒出芽，双球连续冲刺，弯杆左右摆动追击。',
+        fact: '出芽是酵母的一种繁殖方式。双球和弯杆描述的是外形。固定的倒计时、冲刺和追击路线都是游戏设计。皮肤和呼吸道也住着许多与人共处的微生物。'
+      },
+      {
+        title: '嗜酸性粒细胞撒出的网是什么？',
+        heroIcon: 'eos',
+        myth: '嗜酸性颗粒命中后溅射。主动技能在目标脚下织网，敌人减速并持续受伤。',
+        fact: '研究观察到，部分活的嗜酸性粒细胞能释放线粒体 DNA（mtDNA），和颗粒蛋白一起形成胞外诱捕网。另一些网来自细胞裂解释放的核 DNA。这里的网丝用的是 DNA，mRNA 的主要作用是传递蛋白质合成信息。'
+      },
+      {
+        title: 'IgE 一碰到细胞就会释放组胺吗？',
+        skillIcon: 'mast',
+        myth: 'B 细胞发出的 IgE 碰到肥大细胞会引发小范围组胺释放，碰到嗜碱性粒细胞会把本轮剩余冷却减半一次。',
+        fact: 'B 细胞可分化为分泌 IgE 的浆细胞。IgE 先结合肥大细胞或嗜碱性粒细胞表面的受体。典型过敏反应中，还要有过敏原把多个结合了 IgE 的受体连起来，才会触发脱颗粒。游戏省略了交联这一步。'
+      },
+      {
+        title: '首领遗物和升级会改变免疫速度吗？',
+        skillIcon: 'haste',
+        myth: '可同时预装三件遗物，升级普攻、缩短主动冷却，还能给整场战斗加速。',
+        fact: '免疫细胞会随周围信号改变活动。遗物槽、固定增伤和冷却比例都是游戏规则，倍速只改变这局游戏的时间流速。'
+      },
+      {
         title: '组胺能把敌人推开吗？',
         heroIcon: 'baso',
         myth: '释放组胺可清除普通 B 级敌人，让普通 A 级敌人生命减半、退到场边。',
@@ -3953,7 +4218,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       {
         title: 'B 和 T 细胞真的会绕圈吗？',
         skillIcon: 'ctl',
-        myth: '蓝色 T 细胞守内圈，金色 B 细胞守外圈。两队反向环绕，每升一级多一名伙伴。',
+        myth: '蓝色 T 细胞守内圈，金色 B 细胞守第二圈。两队反向环绕，每升一级多一名伙伴。',
         fact: '免疫细胞会在血液、淋巴和组织之间巡逻，接收周围的化学信号来改变方向。双环让你一眼看清两队的位置和人数，人体内没有固定的巡逻轨道。'
       },
       {
@@ -4022,7 +4287,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   var resultId=0,resultRow,resultRank,ending=null,lastSlots='',lastHud=0;
   var layoutRead=0,musicOff=false,mirror=false,fixedStick=false,prefTouched={},skillPaint=[];
   var stickBase=el('fixed-stick');
-  var activeNames={macrophage:'猛扑',neutrophil:'诱捕网',nk:'过载',dc:'集结',baso:'组胺',mist:'酸雾',pulse:'聚爆',veil:'护膜'};
+  var activeNames={macrophage:'猛扑',neutrophil:'诱捕网',nk:'过载',dc:'集结',baso:'组胺',eos:'DNA 网',mist:'酸雾',pulse:'聚爆',veil:'护膜'};
   function safeLayout(){
     var ticket=++layoutRead;
     scope.classList.toggle('native-layout',!!window.xhs);
@@ -4075,6 +4340,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       g.floaters.forEach(function(v){if(v.below)v.below*=H/oldH;});
       g.fibrinNets.forEach(function(v){v.y*=H/oldH;v.yy*=H/oldH;});
       g.rays.forEach(function(r){if(r.kind==='dash'){r.y*=H/oldH;r.yy*=H/oldH;}else r.ty*=H/oldH;});
+      if(typeof g.eetY==='number')g.eetY*=H/oldH;
       if(typeof g.netY==='number')g.netY*=H/oldH;
     }
     clearInput();
@@ -4167,11 +4433,11 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(shortfall)el('start-meta').textContent='还差 '+(hero.cost-pr.atp)+' ATP';
     el('new-run').hidden=!saved;
     var relic=D.relics[pr.equippedRelic],entry=el('relic-open');
-    entry.textContent=relic?relic.short:'遗物匣 '+pr.relics.length+'/'+Object.keys(D.relics).length;
-    entry.setAttribute('aria-label','首领遗物 · '+(relic?'已预装 '+relic.name:entry.textContent));
+    entry.textContent=pr.equippedRelics.length>1?'已装 '+pr.equippedRelics.length+'/'+D.relicSlotCap:relic?relic.short:'遗物匣 '+pr.relics.length+'/'+Object.keys(D.relics).length;
+    entry.setAttribute('aria-label','首领遗物 · '+(relic?'已预装 '+pr.equippedRelics.map(function(id){return D.relics[id].name;}).join('、'):entry.textContent));
     entry.classList.toggle('relic-equipped',!!relic);
     el('hero-name').textContent=hero.name;el('hero-trait').textContent=hero.trait;
-    var active={cargo:'dash',nets:'net',laser:'salvo',summon:'rally',granule:'histamine'}[hero.mode];
+    var active=window.ActiveSkills.primary[hero.mode];
     el('hero-active').textContent='主动 · '+D.actives[active].name;
     el('hero-hp').textContent=hero.hp+P.culture.membrane.values[pr.culture.membrane];el('hero-speed').textContent=Tiers.speedTier(hero.speed)+'档';
     var got=Object.keys(pr.atlas).filter(FC.known);refreshSide(got);
@@ -4189,26 +4455,91 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   function relicsMenu(){
     var list=menuPage('relics','免疫观测站','首领遗物','返回观测站',function(){returnHomeTo('relic-open');});
     list.classList.add('relic-list');
+    var rack=fragment('section','relic-loadout'),slots=fragment('div','relic-slots');
+    var summary=fragment('div','relic-summary'),controls=[],pending=null;
+    list.parentNode.insertBefore(rack,list);
+    summary.setAttribute('role','status');rack.appendChild(summary);rack.appendChild(slots);
+    rack.appendChild(fragment('div','relic-rule','每局 Lv.1 起，捡同款升一级，最高 Lv.3。'));
+    function change(id,remove,index){
+      if(P.equipRelic(id,remove,index)){pending=null;A.play('equip');refresh();}
+    }
+    function refresh(){
+      var ids=P.data.equippedRelics,full=ids.length>=D.relicSlotCap;
+      summary.textContent='';
+      summary.appendChild(fragment('b','','开局装备  '+ids.length+'/'+D.relicSlotCap));
+      summary.appendChild(fragment('span','',pending?'选一格换上'+D.relics[pending].short:CP.get()?'下次新开局生效':ids.length?'点装备位可卸下':'点遗物名称查看详情'));
+      slots.textContent='';slots.classList.toggle('swapping',!!pending);
+      for(var i=0;i<D.relicSlotCap;i++)addSlot(ids[i],i);
+      controls.forEach(function(row){
+        var on=ids.indexOf(row.id)>=0;
+        row.card.classList.toggle('relic-equipped',on);
+        row.card.classList.toggle('relic-selected',row.id===pending);
+        if(!row.btn)return;
+        row.btn.textContent=on?'卸下':row.id===pending?'取消':full?'替换':'装备';
+        row.btn.setAttribute('aria-label',row.btn.textContent+' '+D.relics[row.id].name);
+      });
+    }
+    function addSlot(id,index){
+      if(!id){
+        var empty=fragment('div','relic-slot vacant');
+        empty.appendChild(fragment('span','','◇'));empty.appendChild(fragment('small','','空位'));
+        slots.appendChild(empty);return;
+      }
+      var relic=D.relics[id],cv=fragment('canvas',''),slot=button('','relic-slot',function(){
+        if(pending)change(pending,false,index);else change(id,true);
+      });
+      slot.setAttribute('aria-label',(pending?'替换':'卸下')+relic.name);
+      slot.style.setProperty('--gem',relic.color);Art.relicIcon(cv,id,32,0);
+      slot.appendChild(cv);slot.appendChild(fragment('small','',relic.short));slots.appendChild(slot);
+    }
+    function toggle(row){
+      var open=row.detail.hidden;
+      controls.forEach(function(other){
+        var show=other===row&&open;
+        other.detail.hidden=!show;
+        other.toggle.setAttribute('aria-expanded',String(show));
+      });
+      if(open){
+        list.scrollTop=row.card.offsetTop;
+        if(list.scrollHeight<=list.clientHeight)row.card.scrollIntoView({block:'nearest'});
+      }
+    }
     Object.keys(D.relics).forEach(function(id){
-      var relic=D.relics[id],owned=P.data.relics.indexOf(id)>=0,equipped=P.data.equippedRelic===id;
-      var card=fragment('article','relic-card');
-      card.classList.toggle('relic-equipped',equipped);
-      list.appendChild(card);
-      card.appendChild(relicHeading(id,relic.tag));
-      card.appendChild(fragment('p','relic-source','来源 · '+D.species[relic.bossKind].name));
-      card.appendChild(fragment('p','relic-science',relic.science));
+      var relic=D.relics[id],owned=P.data.relics.indexOf(id)>=0;
+      var card=fragment('article','relic-card'),head=fragment('div','relic-row');
+      var detail=fragment('div','relic-detail'),row={card:card,id:id,detail:detail};
+      var disclosure=button('','relic-toggle',function(){toggle(row);});
+      detail.hidden=true;detail.id='details-'+id;
+      disclosure.setAttribute('aria-expanded','false');disclosure.setAttribute('aria-controls',detail.id);
+      disclosure.appendChild(relicHeading(id,relic.tag));row.toggle=disclosure;
+      head.appendChild(disclosure);card.appendChild(head);list.appendChild(card);
+      if(owned){
+        row.btn=button('','relic-action',function(){
+          var ids=P.data.equippedRelics;
+          if(ids.indexOf(id)<0&&ids.length===D.relicSlotCap){
+            pending=pending===id?null:id;refresh();return;
+          }
+          change(id,ids.indexOf(id)>=0);
+        });
+        head.appendChild(row.btn);
+      }else{
+        card.classList.add('locked');
+        var lock=button('第 '+relic.stage+' 关','relic-lock',function(){toggle(row);});
+        lock.setAttribute('aria-label','查看'+relic.name+'解锁条件');head.appendChild(lock);
+      }
+      controls.push(row);
+      detail.appendChild(fragment('p','relic-source',owned?'来源 · '+D.species[relic.bossKind].name:relic.unlockHint));
+      detail.appendChild(fragment('p','relic-science',relic.science));
       var levels=fragment('ol','relic-levels');
       relic.levels.forEach(function(tier,i){
-        var row=fragment('li','');
-        row.appendChild(fragment('b','','Lv.'+(i+1)));row.appendChild(fragment('span','',tier.desc));levels.appendChild(row);
+        var line=fragment('li','');
+        line.appendChild(fragment('b','','Lv.'+(i+1)));line.appendChild(fragment('span','',tier.desc));levels.appendChild(line);
       });
-      card.appendChild(levels);
-      if(owned){
-        card.appendChild(button(equipped?'卸下':'装备开局','relic-action',function(){
-          if(P.equipRelic(equipped?null:id)){A.play('equip');returnHomeTo('relic-open');}
-        }));
-      }else card.appendChild(fragment('p','relic-locked',relic.unlockHint));
+      detail.appendChild(levels);
+      detail.appendChild(fragment('p','relic-source','满级再捡同款，回复 20 生命，掉落 15 经验，结算加 15 ATP。'));
+      card.appendChild(detail);
     });
+    refresh();
   }
   function offerRelic(){
     var drop=g.pendingRelicDrop;
@@ -4468,7 +4799,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       b.appendChild(fragment('b','',D.achievements[k]));b.appendChild(fragment('small','',won?'已盖章':D.stampHints[k]));grid.appendChild(b);
     });box.appendChild(readout);box.appendChild(grid);
   }
-  var shortSkill={actin:'肌动蛋白',acid:'溶酶体',igg:'IgG',ros:'呼吸爆发',ctl:'CTL',c3:'C3b',turret:'B 细胞',ifn:'γ-干扰素',mhc:'抗原呈递',mac:'MAC',storm:'因子风暴',synapse:'突触猎杀',matrix:'制导矩阵'};
+  var shortSkill={basic:'普攻强化',haste:'主动冷却',actin:'肌动蛋白',acid:'溶酶体',igg:'IgG',ros:'呼吸爆发',ctl:'CTL',c3:'C3b',turret:'B 细胞',ifn:'γ-干扰素',mhc:'抗原呈递',mac:'MAC',storm:'因子风暴',synapse:'突触猎杀',matrix:'制导矩阵'};
   function groupName(group){return group.map(function(k){return shortSkill[k];}).join(' 或 ');}
   function recipeMate(recipe,key){
     var groups=C.recipeGroups(recipe);
@@ -4505,7 +4836,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
         var audience=allowed.length===Object.keys(D.heroes).length?'全部出战细胞':allowed.map(function(h){return D.heroes[h].name;}).join(' / ');
         detail.appendChild(fragment('small','','适配 '+audience));
         if(superweapon){detail.appendChild(paragraph(C.recipeGroups(superweapon).map(function(group){return groupName(group)+' Lv.3';}).join(' ＋ ')+' · '+superweapon.effect+'。'));}
-        else if(a&&a.hero)detail.appendChild(paragraph(a.effect+' '+Tiers.tierDesc(key,1,hero)+'。'+({dash:'抢收落单菌与黏液带内目标。',net:'阻断精英冲撞与冲锋菌潮。',salvo:'针对感染细胞和念珠菌菌丝。',histamine:'被包围时释放，趁空隙脱身。',rally:'收拢抗原，对付密集来敌。'})[key]));
+        else if(a&&a.hero)detail.appendChild(paragraph(a.effect+' '+Tiers.tierDesc(key,1,hero)+'。'+({dash:'抢收落单菌与黏液带内目标。',net:'阻断精英冲撞与冲锋菌潮。',salvo:'针对感染细胞和念珠菌菌丝。',eet:'瞄准最近目标，在敌群中织网。',histamine:'被包围时释放，趁空隙脱身。',rally:'收拢抗原，对付密集来敌。'})[key]));
         else{[1,2,3].forEach(function(n){detail.appendChild(fragment('small','','Lv.'+n+'　'+Tiers.tierDesc(key,n,hero)));});
           detail.appendChild(paragraph(counters[key]||obj.effect+' '+({mist:'克制荚膜菌。',pulse:'扫除绿脓杆菌黏液。',veil:'抵挡菌王冲撞。'})[key]));}
       });
@@ -4530,7 +4861,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       scroll.appendChild(fragment('h3','tree-heading',title));var grid=fragment('div','active-tree');
       keys.forEach(function(k){grid.appendChild(node(k,shape));});scroll.appendChild(grid);
     }
-    skillGroup('其他常驻技能',['turret','mhc'],'round');skillGroup('主动技能',Object.keys(D.actives),'diamond');
+    skillGroup('其他常驻技能',['basic','haste','turret','mhc'],'round');skillGroup('主动技能',Object.keys(D.actives),'diamond');
     var initial=scroll.querySelector('.hex:not(.locked)')||scroll.querySelector('.skill-chip:not(.locked)')||scroll.querySelector('.skill-chip');
     scroll.addEventListener('keydown',function(e){
       if(!/^Arrow(Left|Right|Up|Down)$/.test(e.key)||!e.target.classList.contains('skill-chip'))return;
@@ -4674,6 +5005,10 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     nib.stroke(new Path2D('M2 3C18 7 0 21 16 29M12 1C-2 10 22 20 6 29M5 9L10 8M5 15L12 14M8 20L13 19M16 21L26 6Q30 2 29 8L20 23ZM15 22Q10 25 13 30Q22 29 19 23Z'));
     note.appendChild(badge);note.appendChild(document.createTextNode(FC.statement));box.appendChild(note);
     var entries=[
+      ['haste','战斗倍速与升级','点右上角倍速或按 V 切换 1×、1.5×、2×。普攻强化每级增伤 20%，主动冷却每级缩短 10%，两项各升三级。'],
+      ['eet','嗜酸性粒细胞','颗粒命中后溅射。主动技能在最近目标脚下留下 4 秒的线粒体 DNA 网，带着追兵穿过网区。'],
+      ['mast','IgE 与组胺','嗜碱性粒细胞自带肥大细胞。B 细胞偶尔发射粉色 IgE，优先把本轮组胺剩余冷却减半一次，其余触发肥大细胞局部释放。其他角色的 B 细胞升至二级后，环绕的嗜碱护卫每 18 秒可局部释放，也能接收 IgE 减半冷却。'],
+      ['basic','首领遗物','在首页遗物匣选择最多三件开局装备。击败首领还会额外掉落一件已解锁的其他遗物。每局 Lv.1 起，捡同款升一级，最高 Lv.3。满级再捡可回血 20、获得 15 经验和 15 ATP。'],
       ['actin','操控与消化槽','默认在战场任意处拖动。切到固定摇杆后，从圆盘拖动。电脑可用 WASD 或方向键。巨噬细胞碰触吞噬，满舱时拉开，消化后拾取抗原。'],
       ['ros','主动技能与超武公式','第三关起，点按双圆钮释放技能。键盘按 J（或空格）释放职业技能，按 K（或 E）释放战术技能。暂停查看合成路线。γ-干扰素搭配 IgG 或 CTL，两项均到 Lv.3 就能发射三联制导抗体。'],
       ['acid','四大器官法则','皮肤避开金丝，肺泡留意横风。肠道别误吞队友。血脑屏障从 100% 开始，每次手动释放活性氧聚爆会消耗 8 个百分点，降到 0% 即失败。'],
@@ -4840,7 +5175,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
         g.army.forEach(function(f){var interval=Q.armyInterval(f.kind);total+=clamp(1-f.cool/interval,0,1);});
         charge=g.army.length?total/g.army.length:0;
       }
-      rank(mode==='nets'?'诱捕网充能':mode==='granule'?'颗粒充能':mode==='laser'?'光束充能':'军团充能',Math.ceil(5*clamp(charge,0,1)),5);
+      rank(mode==='nets'?'诱捕网充能':mode==='granule'||mode==='eosin'?'颗粒充能':mode==='laser'?'光束充能':'军团充能',Math.ceil(5*clamp(charge,0,1)),5);
     }
     var integrity=g.map==='brain'?'屏障完整度 '+Math.round(g.barrier)+'%':'';
     if(mode==='cargo'){var used=Q.occupancy(g.p);metric('容量',used+'/'+g.capacity+' 槽',used,g.capacity,null,integrity);}
@@ -5318,7 +5653,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(e.struckAt!=null&&g.time-e.struckAt<.65)return;
     e.struckAt=g.time;
     var a=angle(g.p,e);
-    damage(e,14+g.levels.actin*3);
+    damage(e,D.basicPower(g,14+g.levels.actin*3));
     e.x+=Math.cos(a)*13;e.y+=Math.sin(a)*13;
     floatLabel(Q.armoredCaptain(e)?'重装 · 先削血':'破甲 · 可处决',e.x,e.y-e.r,'#ffcf81');
     Q.trackEnemy(g,e,g.enemies.indexOf(e));
@@ -5332,7 +5667,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     }
     if(g.hero.mode==='nets'&&!e.bossSerial&&!e.mirrorFor&&!e.hypha){Q.neutroKill(g,e,ops);return;}
     if(e.elite&&(g.hero.mode==='cargo'||g.hero.mode==='nets')&&!shield&&(e.struckAt==null||g.time-e.struckAt>=.8)){
-      e.struckAt=g.time;damage(e,14+g.levels.actin*3);if(e.dead)return;
+      e.struckAt=g.time;damage(e,D.basicPower(g,14+g.levels.actin*3));if(e.dead)return;
     }
     if(e.kind==='virus'){hit(e,8);if(!p.hp&&g.hero.mode==='cargo'&&space===0)g.fullDeath=true;e.dead=true;return;}
 
@@ -5363,7 +5698,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     var p=g.p;
     if(!e.dead&&g.hero.mode==='cargo'&&Q.armoredCaptain(e)){strikeCaptain(e);return false;}
     if(e.dead||g.hero.mode!=='cargo'||e.bossSerial||e.mirrorFor||e.hypha||e.kind==='virus'||D.infected(e.kind)||(D.capsule(e.kind)&&!e.mark)||g.capacity-Q.occupancy(p)<D.cargoSlots(e.kind))return false;
-    breakLinks(e);Q.onRemoval(g,e,ops,true);g.pneumoStreak=0;p.biteTime=g.time;p.cargo.push({kind:e.kind,progress:0,wave:e.wave,ejected:e.ejected,cloned:e.cloned,resistant:e.resistant});e.dead=true;A.play('eat');B.vibrate('light');sparks(e.x,e.y,D.species[e.kind].color);return true;
+    breakLinks(e);Q.onRemoval(g,e,ops,true);g.pneumoStreak=0;p.biteTime=g.time;p.cargo.push({kind:e.kind,progress:0,wave:e.wave,ejected:e.ejected,cloned:e.cloned,resistant:e.resistant});e.dead=true;if(g.levels.basic)area(e,42,4*g.levels.basic,'#ffc682');A.play('eat');B.vibrate('light');sparks(e.x,e.y,D.species[e.kind].color);return true;
   }
   function enemyStep(e,dt){
     if(e.dead)return;e.hurt=Math.max(0,(e.hurt||0)-dt);e.age+=dt;e.armor=Math.max(0,e.armor-dt);e.root=Math.max(0,e.root-dt);
@@ -5382,6 +5717,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     var vel=gait*(e.slowUntil>g.time?.6:1)*Q.fibrin(g,e,false);
     if(g.colonyFilmUntil>g.time&&!e.bossSerial&&e.kind!=='virus'&&g.films.some(function(v){return v.kind==='colony'&&dist(v,e)<v.r;}))vel*=1.4;
     if(e.crossUntil>g.time){vel*=2.4;}
+    else if(e.kind==='moraxella'||e.kind==='campy')vel*=Q.pursuit(g,e);
     else if(e.kind==='rod'||e.kind==='salmonella'){
       e.turn-=dt;if(e.turn<=0){e.angle=angle(e,g.p)+(Math.random()-.5)*1.45;e.turn=(e.kind==='rod'?.8:.62)+Math.random()*.26;}
       vel*=e.turn>.52?1.85:.66;
@@ -5441,6 +5777,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   }
   function projectile(s,dt){
     if(s.life<=0)return;s.life-=dt;
+    if(s.kind==='ige'){Q.moveIgE(g,s,dt,ops);return;}
     if(s.kind==='sporebolt'){
       s.a+=(s.curve||0)*dt;s.x+=Math.cos(s.a)*s.speed*dt;s.y+=Math.sin(s.a)*s.speed*dt;
       if(dist(s,g.p)<g.hitRadius+3){hit({kind:s.from},7);s.life=0;}return;
@@ -5470,6 +5807,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(dist(s,t)<=s.speed*dt+t.r){
       if((s.kind==='igg'||s.kind==='matrix')&&D.capsule(t.kind)&&!t.mark){t.mark=true;g.marked++;}
       damage(t,s.damage,false,s.a,null,s.kind);s.life=0;sparks(t.x,t.y,s.kind==='ctl'?'#9dbfff':'#c1e4a1');
+      if(s.kind==='eosin')area(t,46,s.damage*.55,'#ff996e',false,false,t);
       if(s.hops>0)shot('c3',t,nearest(t,null,150,t),s.damage*.65,s.hops-1,t);
     }else{s.x+=Math.cos(s.a)*s.speed*dt;s.y+=Math.sin(s.a)*s.speed*dt;}
   }
@@ -5523,8 +5861,9 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     });
     return line;
   }
-  var counters={acid:'荚膜破盾，缩短结核消化。',actin:'更容易追上冲刺杆菌。',ros:'贴近密集菌群释放，避开氨云。',igg:'优先追踪完整荚膜。',c3:'清除成团目标触发弹射。',ctl:'优先点杀感染细胞与菌丝。',turret:'每级增加一名环绕发射抗体的 B 细胞。',ifn:'用光束或弹幕标记目标，接下来 3 秒集火收益更高。',mhc:'每清除 12 个敌人，额外凝聚一颗金色记忆抗原。'};
+  var counters={basic:D.upgrades.basic.effect,haste:D.upgrades.haste.effect,acid:'荚膜破盾，缩短结核消化。',actin:'更容易追上冲刺杆菌。',ros:'贴近密集菌群释放，避开氨云。',igg:'优先追踪完整荚膜。',c3:'清除成团目标触发弹射。',ctl:'优先点杀感染细胞与菌丝。',turret:D.upgrades.turret.effect,ifn:'用光束或弹幕标记目标，接下来 3 秒集火收益更高。',mhc:'每清除 12 个敌人，额外凝聚一颗金色记忆抗原。'};
   var tactics={
+    malassezia:'先吞橙环快合拢的母体。',moraxella:'看准蓝色预警，横移避开连续两冲。',campy:'等它靠近走直线时侧移。',
     boss_cdiff:'拆掉三颗芽孢核，再打虚弱的巨兽。',boss_crypto:'从弹幕缺口横移，瞄准金色核仁。',boss_biofilm:'击破青色连线末端的护卫。',
     staph:'空槽时贴近吞噬；满载就拉开。',pneumo:'IgG 标记　/　溶酶体酸蚀破盾',rod:'横向避开冲刺，绕过绿色黏液。',latent:'CTL 远程点杀　/　NK 穿孔素',
     tb:'酸化加速消化，至少预留两格。',ecoli:'优先打断绿线相连的菌体。',pylori:'进入云中，单体清除中心菌。',candida:'趁孢子阶段吞噬，菌丝交给远程火力。',
@@ -5545,7 +5884,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
           hint.appendChild(fragment('strong','',recipe.name));body.appendChild(hint);
         }
       });
-      if(key==='turret')body.appendChild(paragraph(meta.science));
+      if(['turret','basic','haste'].indexOf(key)>=0)body.appendChild(paragraph(meta.effect));
     }else{
       R.icon(cv,key,80,0);
       body.appendChild(fragment('p','brief-threat',meta.info));var hint=fragment('div','brief-counter');
@@ -5606,7 +5945,13 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       var data=D.upgrades[k]||bonuses[k],lv=g.levels[k]||0,isSkill=!!D.upgrades[k];
       var card=fragment('div','pick-card'),b=button('','pick-main',function(){
         if(state!=='upgrade'||g.coaching||performance.now()<g.pickAfter)return;
-        g.pendingPick=false;if(isSkill){g.levels[k]++;A.play('equip');}else if(k==='clear')area(g.p,140,60,'#eff9ba');
+        g.pendingPick=false;if(isSkill){
+          var prevScale=D.activeScale(g.levels);g.levels[k]++;
+          if(k==='haste')[1,2].forEach(function(slot){
+            var key='actUntil'+slot;
+            if(g[key]>g.time)g[key]=g.time+(g[key]-g.time)*D.activeScale(g.levels)/prevScale;
+          });
+          A.play('equip');}else if(k==='clear')area(g.p,140,60,'#eff9ba');
         else if(k==='heal')g.p.hp=Math.min(g.hero.hp,g.p.hp+30);
         else{g.orbs.forEach(function(o){if(!o.demo)g.xp+=o.value;});g.orbs=g.orbs.filter(function(o){return o.demo;});g.p.hp=Math.min(g.hero.hp,g.p.hp+8);}
         evolve();stats();resume();hud();CP.save(g,H);
@@ -5671,7 +6016,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     ending=outcome(won);
     var persona=g.super.storm?'细胞因子暴走狂魔':g.super.mac?'膜上开孔专家':g.marked>=4?'优雅的抗体调理大师':
       g.lastHit==='pneumo'?'被多糖荚膜滑倒的实习白细胞':won?'守住防线的巨噬老兵':g.kills>=40?'溶酶体值班主任':'巡游中的见习巨噬细胞';
-    if(g.hero.mode!=='cargo'&&!g.super.mac)persona={nets:'织网的白色先锋',laser:'精准穿孔的夜巡者',summon:'免疫军团指挥官',granule:'紫色风暴的领航者'}[g.hero.mode];
+    if(g.hero.mode!=='cargo'&&!g.super.mac)persona={nets:'织网的白色先锋',laser:'精准穿孔的夜巡者',summon:'免疫军团指挥官',granule:'紫色风暴的领航者',eosin:'橙红颗粒的织网者'}[g.hero.mode];
     g.reportMeta={won:won,reason:ending.reason,persona:persona,tip:sample(D.tips[g.lastHit]||D.tips.clear),stain:P.data.stain};
     P.settle(g,won);
     scope.setAttribute('data-outcome',ending.kind);scope.classList.remove('level-flash');
@@ -5781,7 +6126,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     }
     if(g.xp>=g.next&&!g.upgradeLead){g.upgradeLead=.35;scope.classList.add('level-flash');}
   }
-  var glyphs={acid:'酸',actin:'伪',ros:'氧',igg:'Y',c3:'C3',ctl:'T',turret:'B',ifn:'γ',mhc:'呈',mac:'孔',storm:'暴',synapse:'突',matrix:'阵'};
+  var glyphs={basic:'攻',haste:'冷',acid:'酸',actin:'伪',ros:'氧',igg:'Y',c3:'C3',ctl:'T',turret:'B',ifn:'γ',mhc:'呈',mac:'孔',storm:'暴',synapse:'突',matrix:'阵'};
   function hudCanvas(id,w,h){
     var cv=el(id),ratio=Math.min(window.devicePixelRatio||1,2);
     if(cv.width!==Math.ceil(w*ratio)||cv.height!==Math.ceil(h*ratio)){
@@ -5846,6 +6191,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     function row(name,icon,left,total,col,permanent){if(left>0||permanent)rows.push([name,icon,Math.max(0,left),total,col,permanent]);}
     if(g.event)row(g.event.label,g.event.id==='coffee'?'咖':'夜',g.event.until-g.time,15,g.event.id==='coffee'?good:bad);
     row('疫苗克制','苗',(g.vaccineUntil||0)-g.time,15,good);row('胞外诱捕网','网',g.netUntil-g.time,4.5,good);
+    row('线粒体 DNA 网','网',g.eetUntil-g.time,4,'#ffa27b');
     if(g.hot)row('高烧','热',1,1,env,true);
     if(g.map==='lung')row('呼吸气浪',g.windDir>0?'→':'←',g.windUntil-g.time,3.5,env);
     var barrier=el('barrier-readout');barrier.hidden=g.map!=='brain';
@@ -5906,15 +6252,28 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     });
     aria('relic-dock',labels.join(' · '));
   }
+  function speedLabel(){
+    var b=el('time-scale'),value=g.timeScale+'×';
+    if(b.textContent!==value)b.textContent=value;
+    b.classList.toggle('fast',g.timeScale>1);
+    aria('time-scale','战斗倍速 '+value+'，点击切换');
+  }
+  function cycleSpeed(){
+    if(state!=='playing'||g.coaching)return;
+    g.timeScale=g.timeScale===1?1.5:g.timeScale===1.5?2:1;
+    speedLabel();CP.save(g,H);
+  }
+  el('time-scale').addEventListener('click',cycleSpeed);
   function hud(){
+    speedLabel();
     var p=g.p,clock=C.missionClock(g);
     el('clock-label').textContent=clock.label;el('time').textContent=D.clock(clock.seconds);
     aria('time',clock.label+' '+el('time').textContent);paintActives();el('kills').textContent=g.kills;el('level').textContent='Lv.'+g.level;
     el('hp').style.transform='scaleX('+p.hp/g.hero.hp+')';el('hpnum').textContent=Math.ceil(p.hp)+'/'+g.hero.hp;
     el('xp').style.transform='scaleX('+clamp(g.xp/g.next,0,1)+')';
-    var mode=g.hero.mode,used=Q.occupancy(p),value=mode==='cargo'?used+'/'+g.capacity:mode==='nets'?g.netEnergy+'%':
+    var mode=g.hero.mode,used=Q.occupancy(p),value=mode==='cargo'?used+'/'+g.capacity:mode==='nets'?Math.floor(g.netEnergy)+'%':
       mode!=='summon'?Math.round(100*(1-Math.min(.6,g.laserIn)/.6))+'%':g.army.length+'/'+g.armyCap;
-    el('cargo-title').textContent={cargo:'溶酶体消化舱',nets:'NETs 诱捕网充能',laser:'穿孔素光束',summon:'在场免疫军团',granule:'颗粒充能'}[mode];
+    el('cargo-title').textContent={cargo:'溶酶体消化舱',nets:'NETs 诱捕网充能',laser:'穿孔素光束',summon:'在场免疫军团',granule:'颗粒充能',eosin:'嗜酸性颗粒'}[mode];
     if(value!==lastSlots){el('cargo-num').textContent=value;lastSlots=value;}
     el('cargo').classList.toggle('full',mode==='cargo'&&used>=g.capacity);
     if(mode==='cargo')R.slots(el('slots'),g.capacity,p.cargo);else Art.charge(el('slots'),mode==='nets'?g.netEnergy/100:mode!=='summon'?1-g.laserIn/.6:g.army.length/(g.armyCap||1),mode==='laser'?'#d4b4ff':'#98efd9',mode==='nets'?10:6);
@@ -5950,7 +6309,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       var scale=.2+.8*Math.min(1,g.resumeAge);g.resumeAge=Math.min(1,g.resumeAge+dt);
       if(g.upgradeLead){scale=.18;g.upgradeLead=Math.max(0,g.upgradeLead-dt);if(!g.upgradeLead){scope.classList.remove('level-flash');offer(false);}}
       if(g.p.hp<g.hero.hp*.25)A.play('heart');
-      var remain=dt*scale;while(remain>.00001 && state==='playing'){var tick=Math.min(1/45,remain);step(tick);remain-=tick;}
+      var remain=dt*scale*g.timeScale;while(remain>.00001 && state==='playing'){var tick=Math.min(1/45,remain);step(tick);remain-=tick;}
       if(state==='playing')CP.periodic(g,H);
       lastHud+=dt;if(lastHud>=.09 && state==='playing'){hud();lastHud=0;teachMechanics();}
       }
@@ -6024,6 +6383,9 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       if(e.code==='Escape'||(e.code==='Enter'&&document.activeElement===el('coach-skip'))){e.preventDefault();endCoach();}
       else if(e.code==='Enter'||e.code==='Space'){e.preventDefault();showCoach(coachIndex+1);}
       return;
+    }
+    if(state==='playing'&&e.code==='KeyV'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+      e.preventDefault();if(!e.repeat)cycleSpeed();return;
     }
     var slot=activeKeys[e.code];
     if(state==='playing'&&slot&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
