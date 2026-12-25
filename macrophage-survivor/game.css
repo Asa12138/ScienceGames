@@ -38,9 +38,25 @@ button:focus:not(:focus-visible){outline:none}
 .timeline li:first-child:before,.timeline li.active:before{background:var(--aqua);box-shadow:0 0 9px #47cab3}
 .timeline b{font-size:12px;letter-spacing:.5px;color:#83d9cf}
 .timeline span{font-size:13px;margin-top:3px;color:#d7e8f1}
-.record{margin-top:20px;padding:10px 15px;border-radius:16px;background:linear-gradient(115deg,#1a3946,#172433);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.record p{font-size:11px;color:#adc5d1}
-.record strong{font-size:21px;letter-spacing:-.8px}
+.record{margin:8px 0;padding:7px 10px;border-radius:12px;background:#142e3e;border:1px solid var(--line);font-size:12px;color:#bad6e0}
+.record div,.credit-row,.cell-row{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.record div{min-height:23px}
+.record b{color:#efffff;font-variant-numeric:tabular-nums}
+.record div:first-child{color:#91ebcd;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}
+.record div:first-child b{font-size:17px}
+.side .record{margin-top:16px;font-size:11px}
+.credit-row{padding:14px 2px;border-bottom:1px solid #365968;font-size:14px;overflow-wrap:anywhere}
+.credit-row small{flex:none;color:#99e5da}
+#relic-open small{display:block;font-size:10px;color:#a2efea;margin-top:3px}
+.cell-row{margin-top:6px;border-top:1px solid #365968;padding-top:6px;color:#aff5f0;font-size:14px}
+.cell-row canvas{width:34px;height:34px}
+.cell-row div{flex:1}
+.cell-row small{display:block;color:#b6d2de}
+.cell-row button:disabled{border-color:#385462;background:none;color:#acc8d1}
+.cell-slot{--gem:#8fe6eb}
+.cell-slot:disabled{opacity:.5}
+.cell-guide{font-size:12px;color:#bbe0e5;line-height:1.5;margin-bottom:8px}
+
 .screen{display:flex;flex-direction:column;pointer-events:none;background:linear-gradient(180deg,rgba(7,19,35,0.341),transparent 34%,transparent 62%,rgba(5,14,26,0.788))}
 .screen button{pointer-events:auto}
 .cover-top,.hud-top,.report-buttons{display:flex;align-items:center;justify-content:space-between}
@@ -684,13 +700,13 @@ kbd{font:600 10px var(--face);letter-spacing:1px;border-radius:6px;border:1px so
 .relic-loadout{flex:none;margin-bottom:10px}
 .relic-summary{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;color:#b6ced9}
 .relic-summary b{font-size:13px;color:#ffdfa2;white-space:nowrap}
-.relic-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:7px 0}
+.relic-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px 0}
 .relic-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:61px;gap:2px;padding:3px;border-radius:12px;border:1px solid var(--gem);background:radial-gradient(ellipse at top,#354859,#102133 85%);color:#fff2cb}
 button.relic-slot:after{content:'×';position:absolute;right:6px;top:2px;color:#b8cedc;font-size:14px}
 .swapping button.relic-slot:after{content:'↔';color:#ffd882}
 .swapping button.relic-slot{box-shadow:inset 0 0 0 1px #ffd882}
 .relic-slot canvas{width:32px;height:32px}
-.relic-slot small{font-size:11px;line-height:15px}
+.relic-slot small{font-size:11px;white-space:nowrap;line-height:15px}
 .relic-slot.vacant{border:1px dashed #547585;color:#90aebf;background:#112536}
 .relic-slot.vacant span{font-size:22px;line-height:32px;font-weight:300}
 .relic-rule{font-size:12px;line-height:1.5;color:#c3e2e7}
