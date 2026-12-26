@@ -804,3 +804,38 @@ button.relic-slot:after{content:'×';position:absolute;right:6px;top:2px;color:#
 .scope[data-stain=aurora] :is(#field,#hero-view){filter:hue-rotate(32deg) saturate(1.4)}
 .scope[data-stain=sunset] :is(#field,#hero-view){filter:sepia(.75) saturate(1.7)}
 .scope[data-stain=orchid] :is(#field,#hero-view){filter:hue-rotate(112deg) saturate(1.35)}
+
+.evo-tabs{flex:none;display:grid;grid-template-columns:2fr 3fr;border-bottom:1px solid #365864}
+.evo-tabs button{min-height:41px;font-size:13px}
+.evo-tabs [aria-pressed=true]{background:#224250}
+.evo-mode label{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#bddbdc;font-size:11px;margin:6px 0}
+.evo-mode select{max-width:51%;font:inherit;font-weight:700;color:#bbffdf;background:#173845;border:1px solid #468482;border-radius:9px;padding:8px 3px;min-height:38px}
+.evo-card{width:100%;border:1px solid #488d88;background:#183f49;margin:6px 0;border-radius:12px}
+.evo-card b{color:#c0f9e3}
+.evo-card small{margin-top:4px;line-height:1.5}
+.hero-records{flex:none;margin-bottom:6px}
+.hero-record-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#b9d7dc}
+.hero-record-head button{border:none;border-radius:0;background:none;font-size:12px;color:#c3d7e0;padding:5px 3px}
+.hero-record-head [aria-pressed=true]{color:#ffd890}
+.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.hero-grid button{display:flex;align-items:center;justify-content:center;gap:5px;background:#193544;color:#daefe9;border:1px solid #305362;border-radius:10px;padding:5px 1px;min-height:46px;min-width:0}
+.hero-grid canvas{width:clamp(19px,6vw,28px);height:auto}
+.hero-grid small,.hero-grid strong{font-size:11px;line-height:1.4;display:block;font-variant-numeric:tabular-nums;text-align:left}
+.hero-grid small{color:#bed4da;font-weight:500}
+.hero-grid [aria-pressed=true]{background:#195048;border-color:#70dcbe;color:#aeffce}
+.hero-grid [aria-pressed=true] small{color:#dcfff5}
+.rank-standing{text-align:right;flex:none}
+.rank-personal{flex-wrap:wrap;gap:2px 7px}
+.rank-personal small:last-child:not(:empty){width:100%}
+.rank-personal small:empty{display:none}
+.rank-best .rank-personal strong{white-space:nowrap}
+.rank-standing b{white-space:nowrap}
+@media(max-height:650px),(max-width:350px){
+  .hero-grid button{min-height:39px;padding:3px 0;gap:2px}
+  .hero-grid strong,.hero-grid small{font-size:10px}
+  .hero-grid canvas{width:17px}
+  .rank-tabs{margin:0 0 3px}
+  .rank-best{padding:4px 8px}
+  .rank-personal{gap:4px}
+  .rank-personal strong{font-size:15px}
+}
