@@ -339,7 +339,7 @@ kbd{font:600 10px var(--face);letter-spacing:1px;border-radius:6px;border:1px so
 @media(max-width:359px){.rank-filters button{font-size:11px;padding:4px;gap:2px}.rank-filters canvas{width:20px;height:20px}}
 .rank-options [aria-pressed=true]:after{content:"✓";margin-left:auto}
 .rank-best,.rank-personal{display:flex;align-items:center;gap:8px}
-.rank-best{flex:none;justify-content:space-between;padding:9px 12px;margin:0 0 5px;background:#1b424b;border-radius:10px}
+.rank-best{flex:none;justify-content:space-between;padding:6px 9px;gap:5px;margin:0 0 5px;background:#1b424b;border-radius:10px}
 .rank-best small,.rank-run small,.platform-nickname small{display:block;color:#abc8cd;font-size:11px;font-weight:500}
 .rank-personal strong{color:#bcffde;font-size:19px}
 .rank-standing b{color:#ffe0a5;font-size:13px}
@@ -352,13 +352,13 @@ kbd{font:600 10px var(--face);letter-spacing:1px;border-radius:6px;border:1px so
 .platform-periods{grid-template-columns:repeat(4,minmax(0,1fr))}
 .board-tabs button,.rank-source button{min-width:0;padding:2px;color:#bfd1d8;border-radius:8px;font-size:11px;font-weight:650;white-space:nowrap}
 .board-tabs button[aria-pressed=true],.rank-source button[aria-pressed=true]{color:#e0ffef;background:#285057;border:0;box-shadow:inset 0 0 0 1px #51817f}
-.rank-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin}
+.rank-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
 .rank-list{list-style:none;margin:0;padding:0}
 .rank-list li + li{border-top:1px solid rgba(145,194,203,.17)}
-.platform-rank-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;grid-gap:9px;align-items:center;padding:11px 5px;color:#e2f6f2;font-size:14px}
+.platform-rank-row{display:grid;grid-template-columns:29px minmax(0,1fr) auto;grid-gap:6px;align-items:center;padding:7px 3px;color:#e2f6f2;font-size:14px}
 .platform-nickname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .panel p.rank-message{flex:none;margin:0 0 8px;color:#ffe0a5;font-size:12px}
-.rank-row{min-height:50px;display:grid;grid-template-columns:30px minmax(0,1fr) auto 7px;align-items:center;gap:9px;width:100%;padding:10px 5px;background:transparent;border:0;border-radius:6px;text-align:left;line-height:1.45}
+.rank-row{min-height:46px;display:grid;grid-template-columns:30px minmax(0,1fr) auto 7px;align-items:center;gap:9px;width:100%;padding:6px 4px;background:transparent;border:0;border-radius:6px;text-align:left;line-height:1.45}
 .rank-row:hover,.rank-row:focus-visible{background:#233f4f}.rank-row:focus-visible{outline-offset:-2px}
 .rank-number{font-size:14px;color:#9ab4bf;text-align:center;font-variant-numeric:tabular-nums}
 .medal{--metal:#ffcf62;position:relative;justify-self:center;width:22px;height:22px;font:bold 13px/20px var(--face);border-radius:50%;background:linear-gradient(145deg,#fff4,transparent),var(--metal);color:#3d291c;border:1px solid #fffb;box-shadow:inset 0 0 0 2px #48200028,0 1px 4px #0004;isolation:isolate;margin-bottom:5px}
@@ -817,25 +817,49 @@ button.relic-slot:after{content:'×';position:absolute;right:6px;top:2px;color:#
 .hero-record-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#b9d7dc}
 .hero-record-head button{border:none;border-radius:0;background:none;font-size:12px;color:#c3d7e0;padding:5px 3px}
 .hero-record-head [aria-pressed=true]{color:#ffd890}
-.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.hero-grid button{display:flex;align-items:center;justify-content:center;gap:5px;background:#193544;color:#daefe9;border:1px solid #305362;border-radius:10px;padding:5px 1px;min-height:46px;min-width:0}
-.hero-grid canvas{width:clamp(19px,6vw,28px);height:auto}
-.hero-grid small,.hero-grid strong{font-size:11px;line-height:1.4;display:block;font-variant-numeric:tabular-nums;text-align:left}
+.hero-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.hero-grid button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;background:#193544;color:#daefe9;border:1px solid #305362;border-radius:8px;padding:4px 0;min-height:46px;min-width:0}
+.hero-grid canvas{width:20px;height:auto}
+.hero-grid small,.hero-grid strong{font-size:10px;line-height:1.4;display:block;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
 .hero-grid small{color:#bed4da;font-weight:500}
 .hero-grid [aria-pressed=true]{background:#195048;border-color:#70dcbe;color:#aeffce}
 .hero-grid [aria-pressed=true] small{color:#dcfff5}
 .rank-standing{text-align:right;flex:none}
-.rank-personal{flex-wrap:wrap;gap:2px 7px}
+.rank-personal{flex:1;min-width:0;flex-wrap:wrap;gap:2px 7px}
 .rank-personal small:last-child:not(:empty){width:100%}
 .rank-personal small:empty{display:none}
 .rank-best .rank-personal strong{white-space:nowrap}
 .rank-standing b{white-space:nowrap}
 @media(max-height:650px),(max-width:350px){
-  .hero-grid button{min-height:39px;padding:3px 0;gap:2px}
-  .hero-grid strong,.hero-grid small{font-size:10px}
-  .hero-grid canvas{width:17px}
   .rank-tabs{margin:0 0 3px}
   .rank-best{padding:4px 8px}
   .rank-personal{gap:4px}
   .rank-personal strong{font-size:15px}
+}
+/* Keep the list in view even inside a phone's native app header. */
+.scope[data-screen=rank] .panel,.scope[data-screen=platform-rank] .panel{padding:12px}
+.scope[data-screen=rank] #sheet-title,.scope[data-screen=platform-rank] #sheet-title{font-size:18px;line-height:24px;margin:0 0 8px}
+.panel .hero-record-head button{min-height:32px}
+#rank-sources,.platform-periods{margin:0 0 6px;padding:2px}
+#rank-sources button,.platform-periods button{min-height:36px;font-size:12px}
+.cell-picker .hero-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+.cell-picker .hero-grid button:first-child{font-size:12px}
+.panel .rank-sync{flex:none;min-height:36px;background:transparent;border:1px solid #51817f;border-radius:9px;color:#bcffde;font-size:11px;padding:4px 6px}
+.rank-personal small:first-child{overflow-wrap:anywhere}
+.platform-nickname small{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:350px){
+  .scope[data-screen=rank] .panel,.scope[data-screen=platform-rank] .panel{padding:10px 7px}
+  .hero-grid{gap:2px}
+  .hero-grid strong{font-size:9px}
+}
+#sheet .panel:has(#rank-sources:not([hidden])){position:relative}
+#sheet .panel:has(#rank-sources:not([hidden])) #sheet-title{position:absolute;top:20px}
+#sheet #rank-sources{margin-left:86px}
+@media(max-height:650px){
+  #rank-sources,.platform-periods,.cell-picker{margin-bottom:3px}
+  .cell-picker .hero-grid button{min-height:40px;padding:1px 0}
+  .rank-best{margin-bottom:2px}
+  .platform-rank-row{padding-block:3px}
+  .rank-list .platform-nickname{line-height:1.25}
+  .rank-list .platform-nickname small{margin-top:1px}
 }

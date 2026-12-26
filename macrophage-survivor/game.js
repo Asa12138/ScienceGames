@@ -1,9 +1,9 @@
 (()=>{
 const meta=document.createElement('meta')
 meta.name='application-version'
-meta.content="1.7.0"
+meta.content="1.7.1"
 document.head.appendChild(meta)
-document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=\"cell-logo\"></i>免疫观测站 <small>Immunity Observatory</small></div><span class=\"live\"><i></i> 显微视野在线</span></header>\n<main class=\"bench\">\n<aside class=\"side left\">\n<p class=\"eyebrow\">SPECIMEN ATLAS</p><h2>显微图鉴馆</h2>\n<div id=\"index-list\"></div>\n</aside>\n<section class=\"scope\" id=\"scope\" aria-label=\"竖屏游戏视野\">\n<canvas id=\"field\" aria-label=\"显微战场，拖动或用方向键移动\"></canvas>\n<fieldset id=\"home\" class=\"screen\" aria-label=\"免疫观测站\" disabled><div class=\"home-layout\">\n<div class=\"cover-top\"><button id=\"settings-open\" class=\"sound\" aria-label=\"设置\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 1-2h4l1 2 2 1 2 .1 2 3.5-1.1 2V13l1.1 2-2 3.5-2 .2-2 1-1 2.3h-4l-1-2.3-2-1-2-.2L3 15l1.1-2v-2.4L3 8.6l2-3.5 2-.1Z\"/><circle cx=\"12\" cy=\"12\" r=\"3.2\"/></svg></button>\n<button id=\"wallet-pill\" class=\"funds\" aria-label=\"ATP 余额，打开细胞培养室\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 8.5 5v10L12 22l-8.5-5V7Z M13.2 6.5l-5 6h3.6l-1 5 5-7h-3.4Z\"/></svg><b id=\"wallet\">0 ATP</b><small>培养 ›</small></button><button id=\"science-open\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C9 4 5 4 2.5 5.2v12.5c3-.8 6-.6 9.5 1.5 3.5-2.1 6.5-2.3 9.5-1.5V5.2C19 4 15 4 12 6Zm0 0v13M5.5 8l3 .6M15.5 8.6l3-.6\"/></svg>免疫科普</button></div>\n<div class=\"titleblock\"><div class=\"title-meta\"><p>MACROPHAGE SURVIVOR <i>V1.7.0</i></p><button id=\"rank-open\" aria-label=\"查看称号和排行\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h14v8c0 4-4 6-7 8-3-2-7-4-7-8Z M8.5 10l3.5-2.3 3.5 2.3 M8.5 13.5l3.5-2.3 3.5 2.3\"/></svg><b id=\"rank-label\">见习巡逻员</b></button></div><h1>巨噬幸存者<span>免疫防线</span></h1></div>\n<div id=\"stage\" aria-label=\"左右滑动切换出战细胞\"><canvas id=\"hero-view\" aria-hidden=\"true\"></canvas><button id=\"prev-hero\" aria-label=\"上一位细胞\">‹</button><button id=\"next-hero\" aria-label=\"下一位细胞\">›</button><p id=\"boot-status\" role=\"status\">正在准备显微视野… 如长时间停留，请重新打开。</p></div>\n<div id=\"stage-caption\" aria-live=\"polite\" aria-atomic=\"true\"><div class=\"spec-name\"><b id=\"hero-name\">巨噬细胞</b><small id=\"hero-trait\">吞噬与消化</small><small id=\"hero-active\">主动 · 伪足猛扑</small></div><div id=\"hero-stats\"><span>生命<b id=\"hero-hp\">100</b></span><span>移速<b id=\"hero-speed\">2档</b></span></div><button id=\"relic-open\" type=\"button\" aria-haspopup=\"dialog\">遗物匣<small>白细胞</small></button></div>\n<div class=\"cover-bottom\">\n<div class=\"mode-switch\" role=\"group\" aria-label=\"巡逻模式\"><button id=\"mode-campaign\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 8 3v5c0 5-5 8-8 10-3-2-8-5-8-10V6Z M8 11h8m-4-4v8\"/></svg>防线战役</button><button id=\"mode-endless\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12c-2-3.3-3.4-5-5.8-5-5.7 0-5.7 10 0 10 2.4 0 4-2 5.8-5s3.4-5 5.8-5c5.7 0 5.7 10 0 10-2.4 0-4-2-5.8-5Z\"/></svg>无尽深渊</button></div>\n<div class=\"route-line\"><button id=\"route-open\"><b id=\"route-label\">第 1 关 · 破口初阵</b><span aria-hidden=\"true\">›</span></button><button id=\"choose-map\" disabled>器官战场</button><button id=\"new-run\" class=\"text-btn\" hidden>另开一局</button></div>\n<button id=\"start\" class=\"primary\" disabled><i class=\"play-mark\" aria-hidden=\"true\"></i><b id=\"start-label\">开始第 1 关</b><small id=\"start-meta\">60 秒实训</small></button>\n<nav class=\"dock\" aria-label=\"观测站导航\">\n<button id=\"atlas-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m14.5 3 4 2-4 7-4-2ZM13 11l-2 3M6 17h8M3 21h18M9 20c9 0 12-5 7.5-9.5M13.5 2.5l2.8 1.6\"/></svg><b>显微图鉴</b><small id=\"atlas-count\"></small></button>\n<button id=\"stamps-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 16c0-3 2-3.5 4.2-4-.3-2.5-1.7-3.5-1.7-5.2a4.5 4.5 0 1 1 9 0c0 1.7-1.4 2.7-1.7 5.2 2.2.5 4.2 1 4.2 4v1H5Z M4 21h16\"/></svg><b>成就印章</b></button>\n<button id=\"tree-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 3 3-3 3-3-3Zm0 6v4H5v4m7-4h7v4 M2 16h6v5H2Zm14 0h6v5h-6Z\"/></svg><b>技能树</b></button>\n<button id=\"rank-dock\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 3h11v5c0 4-2.5 6.5-5.5 6.5S6.5 12 6.5 8Zm-.4 2H3v2.5c0 2.5 1.5 4 4.5 4m10.4-6.5H21v2.5c0 2.5-1.5 4-4.5 4 M12 15v4m-5 2h10\"/></svg><b>荣耀排行</b></button>\n<button class=\"manual\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C8.8 4.3 5 4.2 2 5v14c3-.8 6.8-.7 10 1 3.2-1.7 7-1.8 10-1V5c-3-.8-6.8-.7-10 1Zm0 0v14 M5 8.5l4 .4m6 0 4-.4\"/></svg><b>生存手册</b></button>\n<button id=\"share-game\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V3m-4.5 4.5L12 3l4.5 4.5M6 11H4v10h16V11h-2\"/></svg><b>分享游戏</b></button></nav>\n<div class=\"cover-foot\"><button id=\"statement-open\" aria-haspopup=\"dialog\">免责与科普声明 <span aria-hidden=\"true\">›</span></button><small id=\"storage-note\" role=\"status\"></small></div>\n</div></div></fieldset>\n<div id=\"hud\" hidden><div class=\"meter xp\" aria-label=\"升级经验\"><i id=\"xp\"></i></div><div class=\"hud-top\">\n<div class=\"vitals\"><div class=\"avatar\"><i></i><b id=\"level\">Lv.1</b></div>\n<div class=\"gauges\"><div class=\"meter life\" aria-label=\"生命值\"><i id=\"hp\"></i><b id=\"hpnum\">100/100</b></div>\n</div></div>\n<div class=\"telemetry\"><small id=\"clock-label\">存活时间</small><strong id=\"time\" aria-label=\"存活时间\">00:00</strong><span id=\"phase-dots\" aria-label=\"防御进程\"><i></i><i></i><i></i><i></i></span></div>\n<div class=\"combat-tally\"><span title=\"已清除目标\"><i aria-hidden=\"true\">🦠</i><b id=\"kills\">0</b></span><small id=\"virulence\" hidden></small></div>\n<button id=\"pause\" aria-label=\"暂停游戏\"><i></i><i></i></button><button id=\"time-scale\" type=\"button\" aria-label=\"切换战斗倍速\" aria-keyshortcuts=\"V\">1×</button></div>\n<div id=\"bossbar\" hidden aria-label=\"首领生命\"></div>\n<div id=\"cargo\"><span id=\"cargo-title\">溶酶体消化舱</span><b id=\"cargo-num\"></b><canvas id=\"slots\" aria-hidden=\"true\"></canvas></div>\n<div id=\"fixed-stick\" hidden aria-hidden=\"true\"><i></i></div>\n<div id=\"active-pad\" hidden><button id=\"active-1\" aria-label=\"职业主动技能\" aria-keyshortcuts=\"J Space\" title=\"职业技能（J 或空格）\"><canvas aria-hidden=\"true\"></canvas><b></b></button><button id=\"active-2\" aria-label=\"战术主动技能\" aria-keyshortcuts=\"K E\" title=\"战术技能（K 或 E）\"><canvas aria-hidden=\"true\"></canvas><b></b></button></div>\n<canvas id=\"core-dock\" aria-label=\"常驻技能\"></canvas><canvas id=\"relic-dock\" aria-label=\"首领遗物\" hidden></canvas><div id=\"barrier-readout\" role=\"meter\" aria-label=\"血脑屏障完整度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" hidden><span>血脑屏障</span><b id=\"barrier-percent\">100%</b></div><canvas id=\"status-rings\" aria-label=\"短效状态\"></canvas><div id=\"threat\" hidden aria-label=\"增援方位预警\"></div><p id=\"banner\" hidden role=\"status\"></p></div>\n<div id=\"coach\" hidden><div id=\"coach-ring\"></div><div id=\"coach-card\"><p id=\"coach-text\"></p><div class=\"coach-actions\"><button id=\"coach-skip\" type=\"button\">跳过指引</button><button id=\"coach-next\" class=\"primary\" type=\"button\">下一步</button></div></div></div>\n<section id=\"sheet\" class=\"overlay\" hidden role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"sheet-title\"><div class=\"panel\"><p id=\"sheet-kicker\" class=\"eyebrow\"></p><h2 id=\"sheet-title\"></h2><div id=\"sheet-body\"></div></div></section>\n<div id=\"home-toast\" hidden role=\"status\" aria-live=\"polite\"></div>\n<div id=\"outro\" hidden role=\"status\"><div><strong id=\"outro-title\"></strong><span id=\"outro-reason\"></span></div></div>\n<section id=\"result\" class=\"overlay\" hidden aria-labelledby=\"result-title\"><div class=\"report-wrap\">\n<header class=\"result-head\"><h2 id=\"result-title\" tabindex=\"-1\"></h2><p id=\"result-reason\"></p></header>\n<img id=\"report-img\" alt=\"虚拟游戏战报 · 免疫防线创意模拟\"><div id=\"atp-earned\" role=\"status\"></div><p id=\"retry-tip\" hidden></p><div class=\"report-buttons\"><button id=\"next-stage\" class=\"primary\" hidden>下一关</button><button id=\"back-home\" class=\"back-nav\">返回观测站</button><button id=\"restart\" class=\"primary\">再来一局</button></div>\n<div class=\"report-secondary\"><button id=\"export\">保存战报图片</button><button id=\"share-report\">发表笔记</button><button id=\"rank-submit\" hidden>提交到平台榜</button></div>\n<small id=\"rank-status\" role=\"status\"></small><small id=\"result-storage\" role=\"status\"></small><small id=\"export-status\" role=\"status\"></small></div></section>\n\n</section>\n<aside class=\"side right\"><p class=\"eyebrow\">PATROL TIMELINE</p><h2>防御进程</h2>\n<ol class=\"timeline\"><li><b>00:00</b><span>免疫防线启动</span></li><li><b>01:00</b><span>局部炎症反应</span></li><li><b>01:30</b><span>高烧免疫加速</span></li><li><b>02:00</b><span>MRSA 菌王入侵</span></li><li><b>03:00</b><span>防守目标达成</span></li></ol>\n<section class=\"record\" id=\"records\" aria-label=\"个人最长存活\"></section>\n</aside>\n</main>\n<footer class=\"foot\"><span><i class=\"cross\"></i> 显微观测台</span><span><kbd>W A S D</kbd> / 方向键移动 <i>·</i> <kbd>J</kbd> 职业技能 <i>·</i> <kbd>K</kbd> 战术技能</span></footer>\n"
+document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=\"cell-logo\"></i>免疫观测站 <small>Immunity Observatory</small></div><span class=\"live\"><i></i> 显微视野在线</span></header>\n<main class=\"bench\">\n<aside class=\"side left\">\n<p class=\"eyebrow\">SPECIMEN ATLAS</p><h2>显微图鉴馆</h2>\n<div id=\"index-list\"></div>\n</aside>\n<section class=\"scope\" id=\"scope\" aria-label=\"竖屏游戏视野\">\n<canvas id=\"field\" aria-label=\"显微战场，拖动或用方向键移动\"></canvas>\n<fieldset id=\"home\" class=\"screen\" aria-label=\"免疫观测站\" disabled><div class=\"home-layout\">\n<div class=\"cover-top\"><button id=\"settings-open\" class=\"sound\" aria-label=\"设置\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 1-2h4l1 2 2 1 2 .1 2 3.5-1.1 2V13l1.1 2-2 3.5-2 .2-2 1-1 2.3h-4l-1-2.3-2-1-2-.2L3 15l1.1-2v-2.4L3 8.6l2-3.5 2-.1Z\"/><circle cx=\"12\" cy=\"12\" r=\"3.2\"/></svg></button>\n<button id=\"wallet-pill\" class=\"funds\" aria-label=\"ATP 余额，打开细胞培养室\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 8.5 5v10L12 22l-8.5-5V7Z M13.2 6.5l-5 6h3.6l-1 5 5-7h-3.4Z\"/></svg><b id=\"wallet\">0 ATP</b><small>培养 ›</small></button><button id=\"science-open\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C9 4 5 4 2.5 5.2v12.5c3-.8 6-.6 9.5 1.5 3.5-2.1 6.5-2.3 9.5-1.5V5.2C19 4 15 4 12 6Zm0 0v13M5.5 8l3 .6M15.5 8.6l3-.6\"/></svg>免疫科普</button></div>\n<div class=\"titleblock\"><div class=\"title-meta\"><p>MACROPHAGE SURVIVOR <i>V1.7.1</i></p><button id=\"rank-open\" aria-label=\"查看称号和排行\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h14v8c0 4-4 6-7 8-3-2-7-4-7-8Z M8.5 10l3.5-2.3 3.5 2.3 M8.5 13.5l3.5-2.3 3.5 2.3\"/></svg><b id=\"rank-label\">见习巡逻员</b></button></div><h1>巨噬幸存者<span>免疫防线</span></h1></div>\n<div id=\"stage\" aria-label=\"左右滑动切换出战细胞\"><canvas id=\"hero-view\" aria-hidden=\"true\"></canvas><button id=\"prev-hero\" aria-label=\"上一位细胞\">‹</button><button id=\"next-hero\" aria-label=\"下一位细胞\">›</button><p id=\"boot-status\" role=\"status\">正在准备显微视野… 如长时间停留，请重新打开。</p></div>\n<div id=\"stage-caption\" aria-live=\"polite\" aria-atomic=\"true\"><div class=\"spec-name\"><b id=\"hero-name\">巨噬细胞</b><small id=\"hero-trait\">吞噬与消化</small><small id=\"hero-active\">主动 · 伪足猛扑</small></div><div id=\"hero-stats\"><span>生命<b id=\"hero-hp\">100</b></span><span>移速<b id=\"hero-speed\">2档</b></span></div><button id=\"relic-open\" type=\"button\" aria-haspopup=\"dialog\">遗物匣<small>白细胞</small></button></div>\n<div class=\"cover-bottom\">\n<div class=\"mode-switch\" role=\"group\" aria-label=\"巡逻模式\"><button id=\"mode-campaign\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 8 3v5c0 5-5 8-8 10-3-2-8-5-8-10V6Z M8 11h8m-4-4v8\"/></svg>防线战役</button><button id=\"mode-endless\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12c-2-3.3-3.4-5-5.8-5-5.7 0-5.7 10 0 10 2.4 0 4-2 5.8-5s3.4-5 5.8-5c5.7 0 5.7 10 0 10-2.4 0-4-2-5.8-5Z\"/></svg>无尽深渊</button></div>\n<div class=\"route-line\"><button id=\"route-open\"><b id=\"route-label\">第 1 关 · 破口初阵</b><span aria-hidden=\"true\">›</span></button><button id=\"choose-map\" disabled>器官战场</button><button id=\"new-run\" class=\"text-btn\" hidden>另开一局</button></div>\n<button id=\"start\" class=\"primary\" disabled><i class=\"play-mark\" aria-hidden=\"true\"></i><b id=\"start-label\">开始第 1 关</b><small id=\"start-meta\">60 秒实训</small></button>\n<nav class=\"dock\" aria-label=\"观测站导航\">\n<button id=\"atlas-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m14.5 3 4 2-4 7-4-2ZM13 11l-2 3M6 17h8M3 21h18M9 20c9 0 12-5 7.5-9.5M13.5 2.5l2.8 1.6\"/></svg><b>显微图鉴</b><small id=\"atlas-count\"></small></button>\n<button id=\"stamps-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 16c0-3 2-3.5 4.2-4-.3-2.5-1.7-3.5-1.7-5.2a4.5 4.5 0 1 1 9 0c0 1.7-1.4 2.7-1.7 5.2 2.2.5 4.2 1 4.2 4v1H5Z M4 21h16\"/></svg><b>成就印章</b></button>\n<button id=\"tree-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 3 3-3 3-3-3Zm0 6v4H5v4m7-4h7v4 M2 16h6v5H2Zm14 0h6v5h-6Z\"/></svg><b>技能树</b></button>\n<button id=\"rank-dock\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 3h11v5c0 4-2.5 6.5-5.5 6.5S6.5 12 6.5 8Zm-.4 2H3v2.5c0 2.5 1.5 4 4.5 4m10.4-6.5H21v2.5c0 2.5-1.5 4-4.5 4 M12 15v4m-5 2h10\"/></svg><b>荣耀排行</b></button>\n<button class=\"manual\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C8.8 4.3 5 4.2 2 5v14c3-.8 6.8-.7 10 1 3.2-1.7 7-1.8 10-1V5c-3-.8-6.8-.7-10 1Zm0 0v14 M5 8.5l4 .4m6 0 4-.4\"/></svg><b>生存手册</b></button>\n<button id=\"share-game\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V3m-4.5 4.5L12 3l4.5 4.5M6 11H4v10h16V11h-2\"/></svg><b>分享游戏</b></button></nav>\n<div class=\"cover-foot\"><button id=\"statement-open\" aria-haspopup=\"dialog\">免责与科普声明 <span aria-hidden=\"true\">›</span></button><small id=\"storage-note\" role=\"status\"></small></div>\n</div></div></fieldset>\n<div id=\"hud\" hidden><div class=\"meter xp\" aria-label=\"升级经验\"><i id=\"xp\"></i></div><div class=\"hud-top\">\n<div class=\"vitals\"><div class=\"avatar\"><i></i><b id=\"level\">Lv.1</b></div>\n<div class=\"gauges\"><div class=\"meter life\" aria-label=\"生命值\"><i id=\"hp\"></i><b id=\"hpnum\">100/100</b></div>\n</div></div>\n<div class=\"telemetry\"><small id=\"clock-label\">存活时间</small><strong id=\"time\" aria-label=\"存活时间\">00:00</strong><span id=\"phase-dots\" aria-label=\"防御进程\"><i></i><i></i><i></i><i></i></span></div>\n<div class=\"combat-tally\"><span title=\"已清除目标\"><i aria-hidden=\"true\">🦠</i><b id=\"kills\">0</b></span><small id=\"virulence\" hidden></small></div>\n<button id=\"pause\" aria-label=\"暂停游戏\"><i></i><i></i></button><button id=\"time-scale\" type=\"button\" aria-label=\"切换战斗倍速\" aria-keyshortcuts=\"V\">1×</button></div>\n<div id=\"bossbar\" hidden aria-label=\"首领生命\"></div>\n<div id=\"cargo\"><span id=\"cargo-title\">溶酶体消化舱</span><b id=\"cargo-num\"></b><canvas id=\"slots\" aria-hidden=\"true\"></canvas></div>\n<div id=\"fixed-stick\" hidden aria-hidden=\"true\"><i></i></div>\n<div id=\"active-pad\" hidden><button id=\"active-1\" aria-label=\"职业主动技能\" aria-keyshortcuts=\"J Space\" title=\"职业技能（J 或空格）\"><canvas aria-hidden=\"true\"></canvas><b></b></button><button id=\"active-2\" aria-label=\"战术主动技能\" aria-keyshortcuts=\"K E\" title=\"战术技能（K 或 E）\"><canvas aria-hidden=\"true\"></canvas><b></b></button></div>\n<canvas id=\"core-dock\" aria-label=\"常驻技能\"></canvas><canvas id=\"relic-dock\" aria-label=\"首领遗物\" hidden></canvas><div id=\"barrier-readout\" role=\"meter\" aria-label=\"血脑屏障完整度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" hidden><span>血脑屏障</span><b id=\"barrier-percent\">100%</b></div><canvas id=\"status-rings\" aria-label=\"短效状态\"></canvas><div id=\"threat\" hidden aria-label=\"增援方位预警\"></div><p id=\"banner\" hidden role=\"status\"></p></div>\n<div id=\"coach\" hidden><div id=\"coach-ring\"></div><div id=\"coach-card\"><p id=\"coach-text\"></p><div class=\"coach-actions\"><button id=\"coach-skip\" type=\"button\">跳过指引</button><button id=\"coach-next\" class=\"primary\" type=\"button\">下一步</button></div></div></div>\n<section id=\"sheet\" class=\"overlay\" hidden role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"sheet-title\"><div class=\"panel\"><p id=\"sheet-kicker\" class=\"eyebrow\"></p><h2 id=\"sheet-title\"></h2><div id=\"sheet-body\"></div></div></section>\n<div id=\"home-toast\" hidden role=\"status\" aria-live=\"polite\"></div>\n<div id=\"outro\" hidden role=\"status\"><div><strong id=\"outro-title\"></strong><span id=\"outro-reason\"></span></div></div>\n<section id=\"result\" class=\"overlay\" hidden aria-labelledby=\"result-title\"><div class=\"report-wrap\">\n<header class=\"result-head\"><h2 id=\"result-title\" tabindex=\"-1\"></h2><p id=\"result-reason\"></p></header>\n<img id=\"report-img\" alt=\"虚拟游戏战报 · 免疫防线创意模拟\"><div id=\"atp-earned\" role=\"status\"></div><p id=\"retry-tip\" hidden></p><div class=\"report-buttons\"><button id=\"next-stage\" class=\"primary\" hidden>下一关</button><button id=\"back-home\" class=\"back-nav\">返回观测站</button><button id=\"restart\" class=\"primary\">再来一局</button></div>\n<div class=\"report-secondary\"><button id=\"export\">保存战报图片</button><button id=\"share-report\">发表笔记</button><button id=\"rank-submit\" hidden>提交到平台榜</button></div>\n<small id=\"rank-status\" role=\"status\"></small><small id=\"result-storage\" role=\"status\"></small><small id=\"export-status\" role=\"status\"></small></div></section>\n\n</section>\n<aside class=\"side right\"><p class=\"eyebrow\">PATROL TIMELINE</p><h2>防御进程</h2>\n<ol class=\"timeline\"><li><b>00:00</b><span>免疫防线启动</span></li><li><b>01:00</b><span>局部炎症反应</span></li><li><b>01:30</b><span>高烧免疫加速</span></li><li><b>02:00</b><span>MRSA 菌王入侵</span></li><li><b>03:00</b><span>防守目标达成</span></li></ol>\n<section class=\"record\" id=\"records\" aria-label=\"个人最长存活\"></section>\n</aside>\n</main>\n<footer class=\"foot\"><span><i class=\"cross\"></i> 显微观测台</span><span><kbd>W A S D</kbd> / 方向键移动 <i>·</i> <kbd>J</kbd> 职业技能 <i>·</i> <kbd>K</kbd> 战术技能</span></footer>\n"
 })();
 (function () {
   'use strict';
@@ -511,7 +511,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
 ;
 (function () {
   'use strict';
-  // Sixteenth-note scores for the original scenes. Zero is a rest.
+  // Sixteenth-note scores from the seven-scene soundtrack. Zero is a rest.
   var TRACKS = {
     home: {
       // 观测站 · 暗视野静息 · 主界面 / 图鉴 · F Lydian 梦幻八音盒
@@ -704,34 +704,6 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     }
   };
 
-  // Eight bars per variation. Roots, syncopation and responses differ by scene.
-  function variation(id,bpm,wave,roots,phrase,answer,pattern,beat){
-    var score=TRACKS[id]={bpm:bpm,leadWave:wave,arpWave:'sine',bassWave:'triangle',
-      leadVol:wave==='square'?.035:.075,arpVol:.036,bassVol:.085,drumVol:bpm<100?.016:.046,
-      lead:[],arp:[],bass:[],drums:beat.repeat(8)};
-    roots.forEach(function(root,bar){
-      for(var i=0;i<16;i++){
-        var note=(bar%2?answer:phrase)[i],arp=pattern[i%8];
-        score.lead.push(note?root+note+(bar===6?12:0):0);
-        score.arp.push(arp?root+arp:0);
-        score.bass.push(i===0||i===10?root:i===6?root+7:0);
-      }
-    });
-  }
-  // 微光漂流 / 潮间带 / 脉冲航线 / 暗流
-  variation('drift',88,'sine',[41,38,45,43,41,38,40,43],
-    [31,0,0,0,36,0,0,33,0,0,26],[38,0,36,0,0,0,31,0,0,28,0,0,26],
-    [0,0,19,0,24,0,0,26],'W...........H...');
-  variation('tide',116,'triangle',[38,41,36,43,38,45,41,36],
-    [0,0,31,0,33,0,0,36,0,31,0,0,26],[28,0,0,31,0,0,26,0,24,0,0,0,0,0,31],
-    [12,0,19,0,0,26,24,0],'K..H..S.K.H.S..H');
-  variation('radar',134,'sine',[40,43,38,45,40,36,43,38],
-    [36,0,0,31,0,26,0,0,33,0,31,0,0,0,26],[0,24,0,26,0,0,31,0,0,0,38,0,36],
-    [0,19,0,24,0,19,26,0],'K.H.S..HK..HS.H.');
-  variation('undertow',149,'square',[37,37,40,35,42,40,35,37],
-    [24,0,26,0,0,0,31,0,0,26,0,31,0,0,36],[33,0,0,36,0,31,0,0,26,0,0,0,24,0,19],
-    [12,19,0,24,19,0,26,19],'K.H.S.KH.KH.S.HH');
-
   function create(ctx, out, noise) {
     var filter=ctx.createBiquadFilter(), duck=ctx.createGain(), cutoff=18000;
     filter.type='lowpass';filter.frequency.value=cutoff;filter.Q.value=.7;
@@ -778,7 +750,6 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
         }
       }
     }
-    var lastRun,changedAt=0;
     function sound(i,at,duration){
       var score=TRACKS[track];
       tone(score.leadWave,score.lead[i],at,duration*1.6,score.leadVol);
@@ -796,11 +767,11 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     }
     function pump(){
       if(!layer||ctx.state!=='running')return;
-      var now=ctx.currentTime;
+      var now=ctx.currentTime,score=TRACKS[track];
       if(next<now-.02)next=now+.015;
       while(next<now+.12){
         rate+=(targetRate-rate)*.23;
-        var score=TRACKS[track],duration=15/(score.bpm*rate);
+        var duration=15/(score.bpm*rate);
         sound(step,next,duration);
         next+=duration;step=(step+1)%score.lead.length;
       }
@@ -811,36 +782,27 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
         var old=layer;layer=null;
         if(hidden||!enabled)old.disconnect();
         else{
-          old.gain.setTargetAtTime(.0001,ctx.currentTime,.085);
-          setTimeout(function(){old.disconnect();},520);
+          old.gain.setTargetAtTime(.0001,ctx.currentTime,.025);
+          setTimeout(function(){old.disconnect();},180);
         }
       }
       if(enabled&&!hidden&&track){
         layer=ctx.createGain();layer.gain.value=.0001;
-        layer.gain.setTargetAtTime(1,ctx.currentTime,.085);layer.connect(filter);
+        layer.gain.setTargetAtTime(1,ctx.currentTime,.035);layer.connect(filter);
         next=ctx.currentTime+.02;timer=setInterval(pump,40);pump();
       }
     }
     function scene(state,g){
-      var field=g&&!g.settled&&state!=='home';
+      var field=g&&!g.settled;
       var boss=field&&g.boss&&!g.boss.dead&&!g.boss.elite;
-      var endless=field&&g.mode==='endless';
-      var id=!field?'home':boss?'boss':endless?'endless':g.map==='tumor'?'tide':g.map;
-      if(endless){
-        // Events still have a voice when a long-lived boss spans multiple eras.
-        if(g.event&&g.event.id==='coffee')id='drift';
-        else if(g.event&&g.event.id==='stayup')id='undertow';
-        else if(g.antibioticWaveAt>g.time||g.waveMusicUntil>g.time)id='radar';
-        if(lastRun===g&&track&&g.time>=changedAt&&g.time-changedAt<5)id=track;
-      }
-      lastRun=field?g:null;
+      var id=!field||state==='home'?'home':boss?'boss':g.mode==='endless'?'endless':g.map;
       if(!TRACKS[id])id='skin';
-      var hot=field&&!endless&&(g.hot||g.map==='brain'&&g.barrier<40);
+      var hot=field&&(g.hot||g.map==='brain'&&g.barrier<40);
       targetRate=hot?1.12:1;
       var f=id==='home'?(state==='home'?18000:2500):state==='playing'?18000:620;
       if(f!==cutoff){cutoff=f;filter.frequency.setTargetAtTime(f,ctx.currentTime,.08);}
       phase=boss?g.boss.phase:0;epoch=field?g.epoch||0:0;
-      if(id!==track){track=id;changedAt=field?g.time:0;step=0;rate=1;restart();}
+      if(id!==track){track=id;step=0;rate=1;restart();}
     }
     return {
       scene:scene,
@@ -1066,7 +1028,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     }).join(' · ');
   }
   var releaseNote=window.miniRelease && window.miniRelease.note /*<web-host>*/ || {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "title": "无尽进化 · 突破极限",
   "items": [
     [
@@ -1087,11 +1049,11 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     ],
     [
       "六种细胞的纪录",
-      "在荣耀排行一眼看齐六种细胞的个人无尽最佳。点角色查成绩，再点一次返回全部。"
+      "在「荣耀排行」查看六种细胞各自的无尽最佳。点细胞查战绩，再点一次返回全部。"
     ],
     [
-      "观测站主题曲",
-      "主界面固定播放《暗视野静息》。无尽中，咖啡、熬夜、耐药菌潮和领主登场各有配乐。"
+      "经典配乐回归",
+      "恢复 1.4 版的七首曲子。喝咖啡、熬夜或遇到耐药菌潮时不再换歌。"
     ]
   ]
 } /*</web-host>*/;
@@ -2144,7 +2106,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(id==='antibiotic'){
       var pool=g.enemies.filter(function(v){return !v.dead&&!v.captain&&normal(v);}),n=Math.round(pool.length*.7);
       while(n--){var victim=pool.splice(Math.floor(Math.random()*pool.length),1)[0];ops.kill(victim);}
-      g.bifidos=[];g.antibioticWaveAt=g.time+5;g.waveMusicUntil=g.time+15;g.beamAt=g.time;
+      g.bifidos=[];g.antibioticWaveAt=g.time+5;g.beamAt=g.time;
     }ops.stats();
   }
   function clocks(g,ops){
@@ -5346,18 +5308,18 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       box.appendChild(button('查看战役进度','primary',routes));box.appendChild(backButton('返回观测站',home));return;}
     mode='endless';refreshLoadout();
   });
-  var rankBoards=['all','skin','lung','gut','brain'];
   var rankPeriods={all:'历史最佳',month:'本月',week:'本周',day:'今日'};
   function medal(n){
     var icon=fragment('span','rank-number',String(n));
     if(n<=3){icon.classList.add('medal','medal-'+n);icon.setAttribute('aria-label','第 '+n+' 名');}
     return icon;
   }
-  function heroRecords(box,filters,change){
+  function heroRecords(box,filters,change,platform){
     var board=fragment('section','hero-records'),bar=fragment('div','hero-record-head');
-    var reset=button('全部角色','',function(){choose('all');});
-    bar.appendChild(fragment('span','','我的无尽最佳 · 本机历史'));bar.appendChild(reset);
+    var reset=button(platform?'总榜':'全部角色','',function(){choose('all');});
+    if(!platform){bar.appendChild(fragment('span','','本机无尽最佳'));bar.appendChild(reset);}
     var grid=fragment('div','hero-grid'),buttons={all:reset};
+    if(platform){board.classList.add('cell-picker');grid.appendChild(reset);}
     function choose(k){
       filters.hero=k;paint();change();
     }
@@ -5371,10 +5333,11 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       var cv=fragment('canvas',''),copy=fragment('span','');
       window.ImmuneScience.drawIcon(cv,{heroIcon:k},0);b.appendChild(cv);
       copy.appendChild(fragment('small','',({macrophage:'巨噬',neutrophil:'中性粒',nk:'NK',dc:'树突',baso:'嗜碱粒',eos:'嗜酸粒'})[k]));
-      copy.appendChild(fragment('strong','',row?D.clock(row.time):'—'));b.appendChild(copy);
-      b.setAttribute('aria-label',name+' · '+(row?D.clock(row.time):'暂无无尽纪录'));grid.appendChild(b);
+      if(!platform)copy.appendChild(fragment('strong','',row?D.clock(row.time):'—'));
+      b.appendChild(copy);
+      b.setAttribute('aria-label',platform?name:name+' · '+(row?D.clock(row.time):'暂无无尽纪录'));grid.appendChild(b);
     });
-    paint();board.appendChild(bar);board.appendChild(grid);box.appendChild(board);
+    paint();if(!platform)board.appendChild(bar);board.appendChild(grid);box.appendChild(board);
   }
   function rankFilters(box,filters,onChange){
     var bar=fragment('div','rank-filters'),panel=fragment('div','rank-options'),open;
@@ -5471,12 +5434,13 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     return tabs;
   }
   function platformLeaderboard(local){
-    var filters={map:'all',hero:local.hero||'all'};
+    var filters={map:'all',hero:'all'};
     var box=sheet('platform-rank','','荣耀排行'),period='all',revision=0,rows=[],shown=0;
-    rankSources(box,true,function(){leaderboard(filters);});
-    heroRecords(box,filters,read);
-    box.appendChild(platformFilter(Object.keys(rankPeriods),'榜单周期',function(key){return rankPeriods[key];},
-      period,function(key){period=key;read();},'platform-periods'));
+    rankSources(box,true,function(){leaderboard(local);});
+    if(B.ranks.readCells)heroRecords(box,filters,read,true);
+    var periods=platformFilter(Object.keys(rankPeriods),'榜单周期',function(key){return rankPeriods[key];},
+      period,function(key){period=key;read();},'platform-periods');
+    box.appendChild(periods);
     var best=fragment('div','rank-best'),personal=fragment('div','rank-personal'),standing=fragment('div','rank-standing');
     var time=fragment('strong','','—'),place=fragment('b','','—');
     var mineTitle=fragment('small','','我的平台总榜');personal.appendChild(mineTitle);personal.appendChild(time);
@@ -5488,21 +5452,26 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     list.setAttribute('aria-label','平台榜排名');status.setAttribute('role','status');
     scroll.appendChild(status);scroll.appendChild(list);scroll.appendChild(more);scroll.appendChild(retry);
     box.appendChild(scroll);box.appendChild(backButton('返回观测站',home));
-    var myRank;
+    var myRank,sync=button('同步本机六细胞最佳','rank-sync',async function(){
+      var records=Object.keys(D.heroes).map(function(k){return C.standings(P.data.board,'all',k)[0];}).filter(Boolean);
+      sync.disabled=true;
+      var result=await B.ranks.submitCells(records);
+      if(!sync.isConnected)return;
+      sync.disabled=false;
+      if(result==='confirmed'){read();return;}
+      sync.textContent='同步未完成，重试';
+    });
+    best.appendChild(sync);
     function renderPage(){
       rows.slice(shown,shown+20).forEach(function(row){
         var item=fragment('li','platform-rank-row');
         item.appendChild(medal(row.rank));
-        if(!row.source&&row.rank===myRank)item.classList.add('mine');
+        if(row.mine||row.rank===myRank)item.classList.add('mine');
         var name=fragment('span','platform-nickname',row.nickname||'小红薯');
-        var info=[];
-        if(row.source)info.push(row.source);
-        else if(row.hero){
-          if(filters.hero!=='all')info.push('总榜');
-          info.push(D.heroes[row.hero].name,D.maps[row.map].short);
-        }
-        if(row.score>=1200)info.unshift(C.rank(row.score).title);
-        if(info.length)name.appendChild(fragment('small','',info.join(' · ')));
+        var info=filters.hero==='all'?['总榜']:[];
+        if(row.hero)info.push(D.heroes[row.hero].name,D.maps[row.map].short);
+        if(row.score>=1200)info.push(C.rank(row.score).title);
+        name.appendChild(fragment('small','',info.join(' · ')));
         item.appendChild(name);
         item.appendChild(fragment('strong','',D.clock(row.score)));
         list.appendChild(item);shown++;
@@ -5510,18 +5479,36 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       more.hidden=shown>=rows.length;
     }
     async function read(){
-      var ticket=++revision;
+      var ticket=++revision,hero=filters.hero;
+      periods.hidden=hero!=='all';sync.hidden=true;myRank=0;
+      status.classList.toggle('filtered',hero!=='all');
       function active(){return ticket===revision&&status.isConnected&&state==='platform-rank';}
       list.textContent='';shown=0;scroll.scrollTop=0;more.hidden=true;retry.hidden=true;
       mineTitle.textContent='我的平台总榜';gap.textContent=population.textContent='';best.hidden=false;time.textContent=place.textContent='—';status.hidden=false;status.textContent='正在读取平台榜…';
       try{
+        if(hero!=='all'){
+          var cells=await B.ranks.readCells(hero);
+          if(!active())return;
+          rows=cells.rows;
+          var personalBest=C.standings(P.data.board,'all',hero)[0];
+          mineTitle.textContent='平台 · '+D.heroes[hero].name;
+          time.textContent=cells.mine?D.clock(cells.mine.score):'暂无';
+          place.textContent=cells.mine?D.maps[cells.mine.map].short:'';
+          sync.hidden=!personalBest||!!(cells.mine&&cells.mine.score>=personalBest.time);
+          if(!sync.hidden){
+            place.textContent='';sync.textContent='同步本机六细胞最佳';
+            gap.textContent='本机最佳 '+D.clock(personalBest.time);
+          }
+          status.textContent=rows.length?'六细胞综合前 100 名 · 按该细胞存活时间排序':'综合前 100 名暂无该细胞纪录';
+          renderPage();return;
+        }
         var result=await B.ranks.read(1,period);
         if(!B.ranks.available())throw new Error('平台榜不可用');
         if(!active())return;
         var mine=result.mine;
         time.textContent=mine.status==='EXACT'?D.clock(mine.score):'—';
         place.textContent={EXACT:'第 '+mine.rank+' 名',OVER_LIMIT:'500+',NO_SCORE:'本期暂无成绩',NOT_PARTICIPATING:'尚未提交成绩'}[mine.status];
-        if(mine.hero)mineTitle.textContent='我的总榜 · '+D.heroes[mine.hero].name;
+        if(mine.hero)mineTitle.textContent='我的总榜 · '+D.heroes[mine.hero].name+' · '+D.maps[mine.map].short;
         if(result.total!=null)population.textContent=result.total+' 人参榜';
         var line=result.rows.find(function(r){return r.rank===100;});
         if(line){
@@ -5529,40 +5516,8 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
           gap.textContent=mine.status==='EXACT'&&mine.rank>100&&delta>=0?'进前百还差 '+D.clock(delta+1):'第 100 名 '+D.clock(line.score);
         }
         myRank=mine.status==='EXACT'?mine.rank:0;
-        var hero=filters.hero,filtered=hero!=='all';
-        status.classList.toggle('filtered',filtered);
-        if(!filtered){
-          rows=result.rows;status.hidden=!!rows.length;
-          status.textContent='本期暂无上榜成绩';renderPage();return;
-        }
-        status.hidden=false;
-        if(!B.ranks.notes){
-          rows=C.standings(P.data.board,'all',hero).map(function(r,i){
-            return {rank:i+1,score:r.time,nickname:D.heroes[hero].name,source:'本机 · '+D.maps[r.map].short};
-          });
-          status.textContent='平台仅提供总成绩 · 下方为本机该角色历史'+(rows.length?'前十':'，尚无纪录');
-          renderPage();return;
-        }
-        function matches(r){return r.hero===hero;}
-        rows=result.rows.filter(matches);
-        status.textContent='正在补充各地图榜的角色成绩…';renderPage();
-        var others=await Promise.all(rankBoards.slice(1).map(function(map,i){
-          return B.ranks.read(i+2,period).then(function(r){
-            return r.rows.filter(matches).map(function(row){
-              return Object.assign({},row,{source:D.maps[map].short+'榜'});
-            });
-          }).catch(function(){return null;});
-        }));
-        if(!active())return;
-        var extra=[];
-        others.forEach(function(list){if(list)extra=extra.concat(list);});
-        // SDK rows have no stable user identifier. Keep the original board and rank.
-        rows=rows.concat(extra).sort(function(a,b){return b.score-a.score;});
-        list.textContent='';shown=0;
-        status.textContent=(rows.length?'各榜前百 · 保留原榜名次，玩家可重复':'各榜前百暂无该角色标记，试试本周或今日')+
-          (others.some(function(v){return !v;})?' · 部分地图读取失败':'');
-        retry.hidden=others.every(function(v){return !!v;});
-        renderPage();
+        rows=result.rows;status.hidden=!!rows.length;
+        status.textContent='本期暂无上榜成绩';renderPage();
       }catch(err){
         if(!B.ranks.available()&&state==='rank'&&el('rank-sources'))el('rank-sources').hidden=true;
         if(!active())return;
@@ -7140,7 +7095,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     resultRow=C.reportRow(g);
     el('report-img').src=R.report(resultRow);
     resultRank=g.mode==='endless'&&B.ranks.available()&&resultRow.time<=1000000?
-      [1,rankBoards.indexOf(resultRow.map)+1].filter(Boolean).map(function(board){return {board:board,status:'ready'};}):null;
+      (B.ranks.submitCells?[1,2]:[1]).map(function(board){return {board:board,status:'ready'};}):null;
     var submit=el('rank-submit');
     submit.hidden=true;submit.disabled=false;submit.textContent='重试提交';
     el('rank-status').textContent='';
@@ -7156,20 +7111,22 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     var pending=rank.filter(function(entry){return entry.status==='ready'||entry.status==='retry';});
     var score=resultRow.time;
     await Promise.all(pending.map(async function(entry){
-      try{entry.status=await B.ranks.submit(entry.board,score,'v1/'+resultRow.hero+'/'+resultRow.map);}
+      try{entry.status=entry.board===2?await B.ranks.submitCells([resultRow]):
+        await B.ranks.submit(1,score,'v1/'+resultRow.hero+'/'+resultRow.map);}
       catch(err){
         var canRetry=err&&[2001,2008,2009,2999].indexOf(err.errCode)>=0;
         entry.status=entry.status==='ready'&&canRetry?'retry':'failed';
       }
     }));
     if(state!=='result'||resultRank!==rank)return;
-    var confirmed=rank.filter(function(entry){return entry.status==='confirmed';}).length;
-    var parts=confirmed===2?[auto?'成绩已自动录入平台总榜和器官榜。':'成绩已录入平台总榜和器官榜。']:confirmed===1?[rank.length===1?'成绩已录入平台总榜。':'成绩已录入 1 个榜单。']:[];
+    var parts=[];
+    if(rank[0].status==='confirmed')parts.push('总榜保留本期个人最佳。');
+    if(rank[1]&&rank[1].status==='confirmed')parts.push('细胞纪录已同步。');
     var retry=rank.some(function(entry){return entry.status==='retry';});
     if(rank.some(function(entry){return entry.status==='unknown';}))parts.push('部分成绩待确认，可在平台榜查看。');
     if(!B.ranks.available())parts.push('平台榜暂未开放，可在荣耀排行查看本机战绩。');
     else if(retry)parts.push('部分成绩暂未提交，可重试。');
-    else if(rank.some(function(entry){return entry.status==='failed';}))parts.push('平台榜暂时无法提交其余成绩。');
+    else if(rank.some(function(entry){return entry.status==='failed';}))parts.push('平台榜暂时无法提交。');
     submit.hidden=!retry||!B.ranks.available();submit.disabled=submit.hidden;submit.textContent='重试提交';
     notice.textContent=parts.join('');
   }
