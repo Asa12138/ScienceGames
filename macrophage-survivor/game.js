@@ -1,9 +1,9 @@
 (()=>{
 const meta=document.createElement('meta')
 meta.name='application-version'
-meta.content="1.7.1"
+meta.content="1.7.2"
 document.head.appendChild(meta)
-document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=\"cell-logo\"></i>免疫观测站 <small>Immunity Observatory</small></div><span class=\"live\"><i></i> 显微视野在线</span></header>\n<main class=\"bench\">\n<aside class=\"side left\">\n<p class=\"eyebrow\">SPECIMEN ATLAS</p><h2>显微图鉴馆</h2>\n<div id=\"index-list\"></div>\n</aside>\n<section class=\"scope\" id=\"scope\" aria-label=\"竖屏游戏视野\">\n<canvas id=\"field\" aria-label=\"显微战场，拖动或用方向键移动\"></canvas>\n<fieldset id=\"home\" class=\"screen\" aria-label=\"免疫观测站\" disabled><div class=\"home-layout\">\n<div class=\"cover-top\"><button id=\"settings-open\" class=\"sound\" aria-label=\"设置\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 1-2h4l1 2 2 1 2 .1 2 3.5-1.1 2V13l1.1 2-2 3.5-2 .2-2 1-1 2.3h-4l-1-2.3-2-1-2-.2L3 15l1.1-2v-2.4L3 8.6l2-3.5 2-.1Z\"/><circle cx=\"12\" cy=\"12\" r=\"3.2\"/></svg></button>\n<button id=\"wallet-pill\" class=\"funds\" aria-label=\"ATP 余额，打开细胞培养室\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 8.5 5v10L12 22l-8.5-5V7Z M13.2 6.5l-5 6h3.6l-1 5 5-7h-3.4Z\"/></svg><b id=\"wallet\">0 ATP</b><small>培养 ›</small></button><button id=\"science-open\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C9 4 5 4 2.5 5.2v12.5c3-.8 6-.6 9.5 1.5 3.5-2.1 6.5-2.3 9.5-1.5V5.2C19 4 15 4 12 6Zm0 0v13M5.5 8l3 .6M15.5 8.6l3-.6\"/></svg>免疫科普</button></div>\n<div class=\"titleblock\"><div class=\"title-meta\"><p>MACROPHAGE SURVIVOR <i>V1.7.1</i></p><button id=\"rank-open\" aria-label=\"查看称号和排行\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h14v8c0 4-4 6-7 8-3-2-7-4-7-8Z M8.5 10l3.5-2.3 3.5 2.3 M8.5 13.5l3.5-2.3 3.5 2.3\"/></svg><b id=\"rank-label\">见习巡逻员</b></button></div><h1>巨噬幸存者<span>免疫防线</span></h1></div>\n<div id=\"stage\" aria-label=\"左右滑动切换出战细胞\"><canvas id=\"hero-view\" aria-hidden=\"true\"></canvas><button id=\"prev-hero\" aria-label=\"上一位细胞\">‹</button><button id=\"next-hero\" aria-label=\"下一位细胞\">›</button><p id=\"boot-status\" role=\"status\">正在准备显微视野… 如长时间停留，请重新打开。</p></div>\n<div id=\"stage-caption\" aria-live=\"polite\" aria-atomic=\"true\"><div class=\"spec-name\"><b id=\"hero-name\">巨噬细胞</b><small id=\"hero-trait\">吞噬与消化</small><small id=\"hero-active\">主动 · 伪足猛扑</small></div><div id=\"hero-stats\"><span>生命<b id=\"hero-hp\">100</b></span><span>移速<b id=\"hero-speed\">2档</b></span></div><button id=\"relic-open\" type=\"button\" aria-haspopup=\"dialog\">遗物匣<small>白细胞</small></button></div>\n<div class=\"cover-bottom\">\n<div class=\"mode-switch\" role=\"group\" aria-label=\"巡逻模式\"><button id=\"mode-campaign\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 8 3v5c0 5-5 8-8 10-3-2-8-5-8-10V6Z M8 11h8m-4-4v8\"/></svg>防线战役</button><button id=\"mode-endless\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12c-2-3.3-3.4-5-5.8-5-5.7 0-5.7 10 0 10 2.4 0 4-2 5.8-5s3.4-5 5.8-5c5.7 0 5.7 10 0 10-2.4 0-4-2-5.8-5Z\"/></svg>无尽深渊</button></div>\n<div class=\"route-line\"><button id=\"route-open\"><b id=\"route-label\">第 1 关 · 破口初阵</b><span aria-hidden=\"true\">›</span></button><button id=\"choose-map\" disabled>器官战场</button><button id=\"new-run\" class=\"text-btn\" hidden>另开一局</button></div>\n<button id=\"start\" class=\"primary\" disabled><i class=\"play-mark\" aria-hidden=\"true\"></i><b id=\"start-label\">开始第 1 关</b><small id=\"start-meta\">60 秒实训</small></button>\n<nav class=\"dock\" aria-label=\"观测站导航\">\n<button id=\"atlas-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m14.5 3 4 2-4 7-4-2ZM13 11l-2 3M6 17h8M3 21h18M9 20c9 0 12-5 7.5-9.5M13.5 2.5l2.8 1.6\"/></svg><b>显微图鉴</b><small id=\"atlas-count\"></small></button>\n<button id=\"stamps-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 16c0-3 2-3.5 4.2-4-.3-2.5-1.7-3.5-1.7-5.2a4.5 4.5 0 1 1 9 0c0 1.7-1.4 2.7-1.7 5.2 2.2.5 4.2 1 4.2 4v1H5Z M4 21h16\"/></svg><b>成就印章</b></button>\n<button id=\"tree-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 3 3-3 3-3-3Zm0 6v4H5v4m7-4h7v4 M2 16h6v5H2Zm14 0h6v5h-6Z\"/></svg><b>技能树</b></button>\n<button id=\"rank-dock\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 3h11v5c0 4-2.5 6.5-5.5 6.5S6.5 12 6.5 8Zm-.4 2H3v2.5c0 2.5 1.5 4 4.5 4m10.4-6.5H21v2.5c0 2.5-1.5 4-4.5 4 M12 15v4m-5 2h10\"/></svg><b>荣耀排行</b></button>\n<button class=\"manual\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C8.8 4.3 5 4.2 2 5v14c3-.8 6.8-.7 10 1 3.2-1.7 7-1.8 10-1V5c-3-.8-6.8-.7-10 1Zm0 0v14 M5 8.5l4 .4m6 0 4-.4\"/></svg><b>生存手册</b></button>\n<button id=\"share-game\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V3m-4.5 4.5L12 3l4.5 4.5M6 11H4v10h16V11h-2\"/></svg><b>分享游戏</b></button></nav>\n<div class=\"cover-foot\"><button id=\"statement-open\" aria-haspopup=\"dialog\">免责与科普声明 <span aria-hidden=\"true\">›</span></button><small id=\"storage-note\" role=\"status\"></small></div>\n</div></div></fieldset>\n<div id=\"hud\" hidden><div class=\"meter xp\" aria-label=\"升级经验\"><i id=\"xp\"></i></div><div class=\"hud-top\">\n<div class=\"vitals\"><div class=\"avatar\"><i></i><b id=\"level\">Lv.1</b></div>\n<div class=\"gauges\"><div class=\"meter life\" aria-label=\"生命值\"><i id=\"hp\"></i><b id=\"hpnum\">100/100</b></div>\n</div></div>\n<div class=\"telemetry\"><small id=\"clock-label\">存活时间</small><strong id=\"time\" aria-label=\"存活时间\">00:00</strong><span id=\"phase-dots\" aria-label=\"防御进程\"><i></i><i></i><i></i><i></i></span></div>\n<div class=\"combat-tally\"><span title=\"已清除目标\"><i aria-hidden=\"true\">🦠</i><b id=\"kills\">0</b></span><small id=\"virulence\" hidden></small></div>\n<button id=\"pause\" aria-label=\"暂停游戏\"><i></i><i></i></button><button id=\"time-scale\" type=\"button\" aria-label=\"切换战斗倍速\" aria-keyshortcuts=\"V\">1×</button></div>\n<div id=\"bossbar\" hidden aria-label=\"首领生命\"></div>\n<div id=\"cargo\"><span id=\"cargo-title\">溶酶体消化舱</span><b id=\"cargo-num\"></b><canvas id=\"slots\" aria-hidden=\"true\"></canvas></div>\n<div id=\"fixed-stick\" hidden aria-hidden=\"true\"><i></i></div>\n<div id=\"active-pad\" hidden><button id=\"active-1\" aria-label=\"职业主动技能\" aria-keyshortcuts=\"J Space\" title=\"职业技能（J 或空格）\"><canvas aria-hidden=\"true\"></canvas><b></b></button><button id=\"active-2\" aria-label=\"战术主动技能\" aria-keyshortcuts=\"K E\" title=\"战术技能（K 或 E）\"><canvas aria-hidden=\"true\"></canvas><b></b></button></div>\n<canvas id=\"core-dock\" aria-label=\"常驻技能\"></canvas><canvas id=\"relic-dock\" aria-label=\"首领遗物\" hidden></canvas><div id=\"barrier-readout\" role=\"meter\" aria-label=\"血脑屏障完整度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" hidden><span>血脑屏障</span><b id=\"barrier-percent\">100%</b></div><canvas id=\"status-rings\" aria-label=\"短效状态\"></canvas><div id=\"threat\" hidden aria-label=\"增援方位预警\"></div><p id=\"banner\" hidden role=\"status\"></p></div>\n<div id=\"coach\" hidden><div id=\"coach-ring\"></div><div id=\"coach-card\"><p id=\"coach-text\"></p><div class=\"coach-actions\"><button id=\"coach-skip\" type=\"button\">跳过指引</button><button id=\"coach-next\" class=\"primary\" type=\"button\">下一步</button></div></div></div>\n<section id=\"sheet\" class=\"overlay\" hidden role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"sheet-title\"><div class=\"panel\"><p id=\"sheet-kicker\" class=\"eyebrow\"></p><h2 id=\"sheet-title\"></h2><div id=\"sheet-body\"></div></div></section>\n<div id=\"home-toast\" hidden role=\"status\" aria-live=\"polite\"></div>\n<div id=\"outro\" hidden role=\"status\"><div><strong id=\"outro-title\"></strong><span id=\"outro-reason\"></span></div></div>\n<section id=\"result\" class=\"overlay\" hidden aria-labelledby=\"result-title\"><div class=\"report-wrap\">\n<header class=\"result-head\"><h2 id=\"result-title\" tabindex=\"-1\"></h2><p id=\"result-reason\"></p></header>\n<img id=\"report-img\" alt=\"虚拟游戏战报 · 免疫防线创意模拟\"><div id=\"atp-earned\" role=\"status\"></div><p id=\"retry-tip\" hidden></p><div class=\"report-buttons\"><button id=\"next-stage\" class=\"primary\" hidden>下一关</button><button id=\"back-home\" class=\"back-nav\">返回观测站</button><button id=\"restart\" class=\"primary\">再来一局</button></div>\n<div class=\"report-secondary\"><button id=\"export\">保存战报图片</button><button id=\"share-report\">发表笔记</button><button id=\"rank-submit\" hidden>提交到平台榜</button></div>\n<small id=\"rank-status\" role=\"status\"></small><small id=\"result-storage\" role=\"status\"></small><small id=\"export-status\" role=\"status\"></small></div></section>\n\n</section>\n<aside class=\"side right\"><p class=\"eyebrow\">PATROL TIMELINE</p><h2>防御进程</h2>\n<ol class=\"timeline\"><li><b>00:00</b><span>免疫防线启动</span></li><li><b>01:00</b><span>局部炎症反应</span></li><li><b>01:30</b><span>高烧免疫加速</span></li><li><b>02:00</b><span>MRSA 菌王入侵</span></li><li><b>03:00</b><span>防守目标达成</span></li></ol>\n<section class=\"record\" id=\"records\" aria-label=\"个人最长存活\"></section>\n</aside>\n</main>\n<footer class=\"foot\"><span><i class=\"cross\"></i> 显微观测台</span><span><kbd>W A S D</kbd> / 方向键移动 <i>·</i> <kbd>J</kbd> 职业技能 <i>·</i> <kbd>K</kbd> 战术技能</span></footer>\n"
+document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=\"cell-logo\"></i>免疫观测站 <small>Immunity Observatory</small></div><span class=\"live\"><i></i> 显微视野在线</span></header>\n<main class=\"bench\">\n<aside class=\"side left\">\n<p class=\"eyebrow\">SPECIMEN ATLAS</p><h2>显微图鉴馆</h2>\n<div id=\"index-list\"></div>\n</aside>\n<section class=\"scope\" id=\"scope\" aria-label=\"竖屏游戏视野\">\n<canvas id=\"field\" aria-label=\"显微战场，拖动或用方向键移动\"></canvas>\n<fieldset id=\"home\" class=\"screen\" aria-label=\"免疫观测站\" disabled><div class=\"home-layout\">\n<div class=\"cover-top\"><button id=\"settings-open\" class=\"sound\" aria-label=\"设置\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 4 1-2h4l1 2 2 1 2 .1 2 3.5-1.1 2V13l1.1 2-2 3.5-2 .2-2 1-1 2.3h-4l-1-2.3-2-1-2-.2L3 15l1.1-2v-2.4L3 8.6l2-3.5 2-.1Z\"/><circle cx=\"12\" cy=\"12\" r=\"3.2\"/></svg></button>\n<button id=\"wallet-pill\" class=\"funds\" aria-label=\"ATP 余额，打开细胞培养室\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 8.5 5v10L12 22l-8.5-5V7Z M13.2 6.5l-5 6h3.6l-1 5 5-7h-3.4Z\"/></svg><b id=\"wallet\">0 ATP</b><small>培养 ›</small></button><button id=\"science-open\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C9 4 5 4 2.5 5.2v12.5c3-.8 6-.6 9.5 1.5 3.5-2.1 6.5-2.3 9.5-1.5V5.2C19 4 15 4 12 6Zm0 0v13M5.5 8l3 .6M15.5 8.6l3-.6\"/></svg>免疫科普</button></div>\n<div class=\"titleblock\"><div class=\"title-meta\"><p>MACROPHAGE SURVIVOR <i>V1.7.2</i></p><button id=\"rank-open\" aria-label=\"查看称号和排行\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h14v8c0 4-4 6-7 8-3-2-7-4-7-8Z M8.5 10l3.5-2.3 3.5 2.3 M8.5 13.5l3.5-2.3 3.5 2.3\"/></svg><b id=\"rank-label\">见习巡逻员</b></button></div><h1>巨噬幸存者<span>免疫防线</span></h1></div>\n<div id=\"stage\" aria-label=\"左右滑动切换出战细胞\"><canvas id=\"hero-view\" aria-hidden=\"true\"></canvas><button id=\"prev-hero\" aria-label=\"上一位细胞\">‹</button><button id=\"next-hero\" aria-label=\"下一位细胞\">›</button><p id=\"boot-status\" role=\"status\">正在准备显微视野… 如长时间停留，请重新打开。</p></div>\n<div id=\"stage-caption\" aria-live=\"polite\" aria-atomic=\"true\"><div class=\"spec-name\"><b id=\"hero-name\">巨噬细胞</b><small id=\"hero-trait\">吞噬与消化</small><small id=\"hero-active\">主动 · 伪足猛扑</small></div><div id=\"hero-stats\"><span>生命<b id=\"hero-hp\">100</b></span><span>移速<b id=\"hero-speed\">2档</b></span></div><button id=\"relic-open\" type=\"button\" aria-haspopup=\"dialog\">遗物匣<small>白细胞</small></button></div>\n<div class=\"cover-bottom\">\n<div class=\"mode-switch\" role=\"group\" aria-label=\"巡逻模式\"><button id=\"mode-campaign\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 8 3v5c0 5-5 8-8 10-3-2-8-5-8-10V6Z M8 11h8m-4-4v8\"/></svg>防线战役</button><button id=\"mode-endless\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12c-2-3.3-3.4-5-5.8-5-5.7 0-5.7 10 0 10 2.4 0 4-2 5.8-5s3.4-5 5.8-5c5.7 0 5.7 10 0 10-2.4 0-4-2-5.8-5Z\"/></svg>无尽深渊</button></div>\n<div class=\"route-line\"><button id=\"route-open\"><b id=\"route-label\">第 1 关 · 破口初阵</b><span aria-hidden=\"true\">›</span></button><button id=\"choose-map\" disabled>器官战场</button><button id=\"new-run\" class=\"text-btn\" hidden>另开一局</button></div>\n<button id=\"start\" class=\"primary\" disabled><i class=\"play-mark\" aria-hidden=\"true\"></i><b id=\"start-label\">开始第 1 关</b><small id=\"start-meta\">60 秒实训</small></button>\n<nav class=\"dock\" aria-label=\"观测站导航\">\n<button id=\"atlas-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m14.5 3 4 2-4 7-4-2ZM13 11l-2 3M6 17h8M3 21h18M9 20c9 0 12-5 7.5-9.5M13.5 2.5l2.8 1.6\"/></svg><b>显微图鉴</b><small id=\"atlas-count\"></small></button>\n<button id=\"stamps-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 16c0-3 2-3.5 4.2-4-.3-2.5-1.7-3.5-1.7-5.2a4.5 4.5 0 1 1 9 0c0 1.7-1.4 2.7-1.7 5.2 2.2.5 4.2 1 4.2 4v1H5Z M4 21h16\"/></svg><b>成就印章</b></button>\n<button id=\"tree-open\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 3 3-3 3-3-3Zm0 6v4H5v4m7-4h7v4 M2 16h6v5H2Zm14 0h6v5h-6Z\"/></svg><b>技能树</b></button>\n<button id=\"rank-dock\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.5 3h11v5c0 4-2.5 6.5-5.5 6.5S6.5 12 6.5 8Zm-.4 2H3v2.5c0 2.5 1.5 4 4.5 4m10.4-6.5H21v2.5c0 2.5-1.5 4-4.5 4 M12 15v4m-5 2h10\"/></svg><b>荣耀排行</b></button>\n<button class=\"manual\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C8.8 4.3 5 4.2 2 5v14c3-.8 6.8-.7 10 1 3.2-1.7 7-1.8 10-1V5c-3-.8-6.8-.7-10 1Zm0 0v14 M5 8.5l4 .4m6 0 4-.4\"/></svg><b>生存手册</b></button>\n<button id=\"share-game\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V3m-4.5 4.5L12 3l4.5 4.5M6 11H4v10h16V11h-2\"/></svg><b>分享游戏</b></button></nav>\n<div class=\"cover-foot\"><button id=\"statement-open\" aria-haspopup=\"dialog\">免责与科普声明 <span aria-hidden=\"true\">›</span></button><small id=\"storage-note\" role=\"status\"></small></div>\n</div></div></fieldset>\n<div id=\"hud\" hidden><div class=\"meter xp\" aria-label=\"升级经验\"><i id=\"xp\"></i></div><div class=\"hud-top\">\n<div class=\"vitals\"><div class=\"avatar\"><i></i><b id=\"level\">Lv.1</b></div>\n<div class=\"gauges\"><div class=\"meter life\" aria-label=\"生命值\"><i id=\"hp\"></i><b id=\"hpnum\">100/100</b></div>\n</div></div>\n<div class=\"telemetry\"><small id=\"clock-label\">存活时间</small><strong id=\"time\" aria-label=\"存活时间\">00:00</strong><span id=\"phase-dots\" aria-label=\"防御进程\"><i></i><i></i><i></i><i></i></span></div>\n<div class=\"combat-tally\"><span title=\"已清除目标\"><i aria-hidden=\"true\">🦠</i><b id=\"kills\">0</b></span><small id=\"virulence\" hidden></small></div>\n<button id=\"pause\" aria-label=\"暂停游戏\"><i></i><i></i></button><button id=\"time-scale\" type=\"button\" aria-label=\"切换战斗倍速\" aria-keyshortcuts=\"V\">1×</button></div>\n<div id=\"bossbar\" hidden aria-label=\"首领生命\"></div>\n<div id=\"cargo\"><span id=\"cargo-title\">溶酶体消化舱</span><b id=\"cargo-num\"></b><canvas id=\"slots\" aria-hidden=\"true\"></canvas></div>\n<div id=\"fixed-stick\" hidden aria-hidden=\"true\"><i></i></div>\n<div id=\"active-pad\" hidden><button id=\"active-1\" aria-label=\"职业主动技能\" aria-keyshortcuts=\"J Space\" title=\"职业技能（J 或空格）\"><canvas aria-hidden=\"true\"></canvas><b></b></button><button id=\"active-2\" aria-label=\"战术主动技能\" aria-keyshortcuts=\"K E\" title=\"战术技能（K 或 E）\"><canvas aria-hidden=\"true\"></canvas><b></b></button></div>\n<canvas id=\"core-dock\" aria-label=\"常驻技能\"></canvas><canvas id=\"relic-dock\" aria-label=\"首领遗物\" hidden></canvas><div id=\"barrier-readout\" role=\"meter\" aria-label=\"血脑屏障完整度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" hidden><span>血脑屏障</span><b id=\"barrier-percent\">100%</b></div><canvas id=\"status-rings\" aria-label=\"短效状态\"></canvas><div id=\"threat\" hidden aria-label=\"增援方位预警\"></div><p id=\"banner\" hidden role=\"status\"></p></div>\n<div id=\"coach\" hidden><div id=\"coach-ring\"></div><div id=\"coach-card\"><p id=\"coach-text\"></p><div class=\"coach-actions\"><button id=\"coach-skip\" type=\"button\">跳过指引</button><button id=\"coach-next\" class=\"primary\" type=\"button\">下一步</button></div></div></div>\n<section id=\"sheet\" class=\"overlay\" hidden role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"sheet-title\"><div class=\"panel\"><p id=\"sheet-kicker\" class=\"eyebrow\"></p><h2 id=\"sheet-title\"></h2><div id=\"sheet-body\"></div></div></section>\n<div id=\"home-toast\" hidden role=\"status\" aria-live=\"polite\"></div>\n<div id=\"outro\" hidden role=\"status\"><div><strong id=\"outro-title\"></strong><span id=\"outro-reason\"></span></div></div>\n<section id=\"result\" class=\"overlay\" hidden aria-labelledby=\"result-title\"><div class=\"report-wrap\">\n<header class=\"result-head\"><h2 id=\"result-title\" tabindex=\"-1\"></h2><p id=\"result-reason\"></p></header>\n<img id=\"report-img\" alt=\"虚拟游戏战报 · 免疫防线创意模拟\"><div id=\"atp-earned\" role=\"status\"></div><p id=\"retry-tip\" hidden></p><div class=\"report-buttons\"><button id=\"next-stage\" class=\"primary\" hidden>下一关</button><button id=\"back-home\" class=\"back-nav\">返回观测站</button><button id=\"restart\" class=\"primary\">再来一局</button></div>\n<div class=\"report-secondary\"><button id=\"export\">保存战报图片</button><button id=\"share-report\">发表笔记</button><button id=\"rank-submit\" hidden>提交到平台榜</button></div>\n<small id=\"rank-status\" role=\"status\"></small><small id=\"result-storage\" role=\"status\"></small><small id=\"export-status\" role=\"status\"></small></div></section>\n\n</section>\n<aside class=\"side right\"><p class=\"eyebrow\">PATROL TIMELINE</p><h2>防御进程</h2>\n<ol class=\"timeline\"><li><b>00:00</b><span>免疫防线启动</span></li><li><b>01:00</b><span>局部炎症反应</span></li><li><b>01:30</b><span>高烧免疫加速</span></li><li><b>02:00</b><span>MRSA 菌王入侵</span></li><li><b>03:00</b><span>防守目标达成</span></li></ol>\n<section class=\"record\" id=\"records\" aria-label=\"个人最长存活\"></section>\n</aside>\n</main>\n<footer class=\"foot\"><span><i class=\"cross\"></i> 显微观测台</span><span><kbd>W A S D</kbd> / 方向键移动 <i>·</i> <kbd>J</kbd> 职业技能 <i>·</i> <kbd>K</kbd> 战术技能</span></footer>\n"
 })();
 (function () {
   'use strict';
@@ -862,7 +862,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     macrophage:{name:'巨噬细胞',trait:'吞噬与消化',hp:100,speed:104,mode:'cargo',cost:0},
     neutrophil:{name:'中性粒细胞',trait:'触杀蓄网，持续耗血',hp:90,speed:128,mode:'nets',cost:150},
     nk:{name:'NK 细胞',trait:'多束齐射，优先异常细胞',hp:85,speed:112,mode:'laser',cost:250},
-    dc:{name:'树突状细胞',trait:'触手采集，召唤军团',hp:75,speed:92,mode:'summon',cost:350},
+    dc:{name:'树突状细胞',trait:'召唤军团，受伤爆发',hp:90,speed:92,mode:'summon',cost:350},
     baso:{name:'嗜碱性粒细胞',trait:'颗粒追击，全屏击退',hp:96,speed:102,mode:'granule',cost:900},
     eos:{name:'嗜酸性粒细胞',trait:'嗜酸性颗粒，溅射控场',hp:100,speed:100,mode:'eosin',cost:900}
   };
@@ -1028,32 +1028,20 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     }).join(' · ');
   }
   var releaseNote=window.miniRelease && window.miniRelease.note /*<web-host>*/ || {
-  "version": "1.7.1",
-  "title": "无尽进化 · 突破极限",
+  "version": "1.7.2",
+  "title": "树突反击 · 无尽加速",
   "items": [
     [
-      "补体追猎",
-      "无尽满 8 分钟，自动锁定重装队长。血条降到一半会出现绿色标记，此时可吞噬或触杀。队长最多同时出现 6 只。"
+      "树突状细胞加强",
+      "基础生命从 75 提升到 90。战役和无尽中，每次掉血都会引爆周围，造成 36 点基础伤害，普攻强化也能提高爆炸伤害。护盾完全挡住伤害时不会触发。"
     ],
     [
-      "五种超武都能升级",
-      "无尽合成后，在升级页切换到「追猎与超武」。升至 Lv.5 解锁新效果，之后还能继续强化伤害。"
+      "无尽最高 4 倍速",
+      "单局存活满 5、10、15、20 分钟，依次解锁 2.5×、3×、3.5×、4×。已有无尽最佳纪录也算，所有细胞通用。"
     ],
     [
-      "免疫记忆",
-      "击败领主可额外进化。满 20 分钟后每两分钟再送一次，升级或暂停时可选择自动进化方向。"
-    ],
-    [
-      "长局成长",
-      "无尽升级最多只需 2000 经验，领主和队长掉落更多抗原。20 分钟后敌人血量和接触伤害增长放缓。"
-    ],
-    [
-      "六种细胞的纪录",
-      "在「荣耀排行」查看六种细胞各自的无尽最佳。点细胞查战绩，再点一次返回全部。"
-    ],
-    [
-      "经典配乐回归",
-      "恢复 1.4 版的七首曲子。喝咖啡、熬夜或遇到耐药菌潮时不再换歌。"
+      "怎么切换",
+      "点战斗右上角的倍速按钮，或按 V 循环切换。暂停可查看下一档解锁条件。续玩保留倍速，新局从 1× 开始，战役最高 2×。"
     ]
   ]
 } /*</web-host>*/;
@@ -1630,7 +1618,15 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     });
     return result;
   }
-  window.Campaign={captainLimit:captainLimit,standings:standings,drawSkills:drawSkills,stages:stages,bossTip:bossTip,configure:configure,briefing:briefing,missionClock:missionClock,tier:tier,skillAllowed:skillAllowed,skillCap:skillCap,skillValue:skillValue,recipeGroups:recipeGroups,recipeAllowed:recipeAllowed,recipeReady:recipeReady,
+  // Only settled endless runs populate board.all. A live run unlocks each tier immediately.
+  function speedLimit(g,time){
+    if(g.mode!=='endless')return 2;
+    var profile=window.PatrolProfile&&window.PatrolProfile.data;
+    var best=profile&&profile.board&&profile.board.all[0];
+    var seconds=Math.max(time==null?g.time:time,best?best.time:0);
+    return 2+Math.min(4,Math.floor(seconds/300))*.5;
+  }
+  window.Campaign={speedLimit:speedLimit,captainLimit:captainLimit,standings:standings,drawSkills:drawSkills,stages:stages,bossTip:bossTip,configure:configure,briefing:briefing,missionClock:missionClock,tier:tier,skillAllowed:skillAllowed,skillCap:skillCap,skillValue:skillValue,recipeGroups:recipeGroups,recipeAllowed:recipeAllowed,recipeReady:recipeReady,
     speedCap:speedCap,spawnLimit:spawnLimit,spawnDelay:spawnDelay,hpScale:hpScale,contactScale:contactScale,virulence:virulence,
     canReroll:function(g){return tier(g)>=1;},spawnKind:spawnKind,scaleEnemy:scaleEnemy,tick:tick,bossGone:bossGone,rank:rank,reportRow:reportRow,record:record};
 }());
@@ -1925,7 +1921,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     var ratio=height/s.height,loaded=scalars(s);
     ['v','height','bossIndex','coaching'].forEach(function(k){delete loaded[k];});
     Object.assign(g,loaded);
-    if([1,1.5,2].indexOf(g.timeScale)<0)g.timeScale=1;
+    if(!Number.isInteger(g.timeScale*2)||typeof g.timeScale!=='number'||g.timeScale<1||g.timeScale>window.Campaign.speedLimit(g))g.timeScale=1;
     if(typeof g.eetY==='number')g.eetY*=ratio;
     if(s.waveClock==null){
       g.waveClock=s.time;
@@ -4712,10 +4708,10 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
         fact: '噬菌体有宿主范围。经典 T4 噬菌体识别特定大肠杆菌的受体，不能感染人体细胞或游戏里的金葡菌王。'
       },
       {
-        title: '抗体从哪儿来？',
+        title: '树突反击与抗体军团',
         heroIcon: 'dc',
-        myth: '树突状细胞开局自带两名 B 细胞伙伴，沿途发射 Y 形抗体。无尽两分钟后，军团优先清理近身小怪。',
-        fact: '树突状细胞向 T 细胞呈递抗原。大量分泌抗体的是由 B 细胞分化而来的浆细胞；抗体随后进入血液、组织液等部位发挥作用。'
+        myth: '树突状细胞开局自带两名 B 细胞伙伴，沿途发射 Y 形抗体。自身掉血时还会引爆周围。',
+        fact: '受伤爆炸是游戏设定。真实的树突状细胞会把抗原带到淋巴结，向 T 细胞呈递抗原。大量分泌抗体的是由 B 细胞分化而来的浆细胞。'
       },
       {
         title: '吞噬一次要多久？',
@@ -5837,7 +5833,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     note.appendChild(badge);note.appendChild(document.createTextNode(FC.statement));box.appendChild(note);
     var entries=[
       ['basic','迎战菌王','巨噬细胞和中性粒细胞靠近首领时每 0.8 秒自动攻击，普攻强化与肌动蛋白都能增伤。留一点距离，撞上去会受伤。'],
-      ['haste','战斗倍速与升级','点右上角倍速或按 V 切换 1×、1.5×、2×。普攻强化每级增伤 20%，主动冷却每级缩短 10%，两项各升三级。'],
+      ['haste','战斗倍速与升级','点右上角或按 V，每次加速 0.5×，最高档再点回到 1×。战役最高 2×，无尽单局存活 5、10、15、20 分钟依次解锁 2.5×、3×、3.5×、4×，历史最佳也算。普攻强化每级增伤 20%，主动冷却每级缩短 10%，两项各升三级。'],
       ['eet','嗜酸性粒细胞','颗粒命中后溅射。主动技能在最近目标脚下留下 4 秒的线粒体 DNA 网，带着追兵穿过网区。'],
       ['mast','IgE 与组胺','嗜碱性粒细胞自带肥大细胞。B 细胞偶尔发射粉色 IgE，优先把本轮组胺剩余冷却减半一次，其余触发肥大细胞局部释放。其他角色的 B 细胞升至二级后，环绕的嗜碱护卫每 18 秒可局部释放，也能接收 IgE 减半冷却。'],
       ['monocyte','白细胞护卫','在血脑屏障拾取白细胞吞菌掉落的菱形碎片。每 10 片解锁 1 名。点遗物匣装备，护卫会追击身边的普通细菌。每件遗物少带 1 名，最多带 4 名。中性粒细胞在此地图开局 60 秒不自然掉血。'],
@@ -5845,6 +5841,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       ['actin','操控与消化槽','默认在战场任意处拖动。切到固定摇杆后，从圆盘拖动。电脑可用 WASD 或方向键。巨噬细胞碰触吞噬，满舱时拉开，消化后拾取抗原。'],
       ['ros','主动技能与超武公式','第三关起，点按双圆钮释放技能。键盘按 J（或空格）释放职业技能，按 K（或 E）释放战术技能。升级或暂停时查看合成路线。γ-干扰素搭配 IgG 或 CTL，两项均到 Lv.3 就能发射三联制导抗体。'],
       ['acid','四大器官法则','皮肤避开金丝，肺泡留意横风。肠道别误吞队友。血脑屏障从 100% 开始，每次手动释放活性氧聚爆会消耗 8 个百分点，降到 0% 即失败。'],
+      ['basic','树突反击','树突状细胞每次实际掉血时，对周围 90 范围内的敌人造成 36 点基础伤害。普攻强化每级增加 20%。无敌或护盾完全抵挡时不触发。'],
       ['basic','无尽近身防御','第 2 至 4 分钟，身边小怪逐渐受到额外伤害。NK 副光束最多削去 55% 生命，树突状军团 40%，嗜酸性颗粒 45%。三者职业击杀每 3 秒最多回 2 点。满 4 分钟后 NK 射速提高 25%，每 6 秒可闪避一次碰撞。'],
       ['ctl','肿瘤战场','红色大核的癌细胞 9 秒后分裂一次。不能整颗吞下或直接触杀，NK 光束和 CTL 对它造成双倍伤害。'],
       ['ctl','无尽纪元规则','第五关后解锁。队长半血后可吞噬或触杀。8 分钟自动追猎，升级时可选追猎和已合成超武。20 分钟起每两分钟额外进化，击败领主也能进化。暂停可开自动分配。60 分钟起最多三王同场。']
@@ -6077,7 +6074,8 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     var scroll=fragment('div','pause-scroll');
     scroll.appendChild(fragment('b','pause-location',g.mode==='campaign'?'第 '+g.stage+' 关 · '+C.stages[g.stage-1].name:'无尽深渊 · '+D.maps[g.map].short));
     if(g.mode==='endless'){
-      var risk=C.virulence(g);
+      var risk=C.virulence(g),limit=C.speedLimit(g);
+      scroll.appendChild(fragment('p','abyss-readout','当前 '+g.timeScale+'× · '+(limit===4?'已解锁全部倍速':'无尽存活满 '+((limit-1.5)*10)+' 分钟解锁 '+(limit+.5)+'×')));
       scroll.appendChild(fragment('p','abyss-readout',g.hunt?'补体追猎 Lv.'+g.hunt+' · '+E.detail('hunt',g.hunt):'8 分钟自动获得补体追猎'));
       if(g.time>=1200){
         var mem=Object.keys(E.memory).filter(function(k){return g[k];}).map(function(k){return E.memory[k][0]+' '+g[k];});
@@ -6532,7 +6530,14 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
     if(g.shieldUntil>g.time&&g.shieldHP>0){var blocked=Math.min(amount,g.shieldHP);g.shieldHP-=blocked;amount-=blocked;if(!amount){p.inv=.65;A.play('shield');return;}}
     amount=Q.relicDefense(g,amount,ops);
     if(amount<=0){p.inv=.65;A.play('shield');return;}
-    p.hp=Math.max(0,p.hp-amount*(1-(g.guardBonus||0)/100));p.inv=.65;Q.relicAfterHit(g,ops);
+    var before=p.hp;
+    p.hp=Math.max(0,p.hp-amount*(1-(g.guardBonus||0)/100));p.inv=.65;
+    if(g.heroId==='dc'&&p.hp<before){
+      area(p,90,D.basicPower(g,36),'#ffbf77',false,false,null,null,'dcBurst');
+      sparks(p.x,p.y,'#ffcf82',10);
+      floatLabel('树突反击',p.x,p.y-29,'#ffcf82');
+    }
+    Q.relicAfterHit(g,ops);
     if(g.lowSince<0&&p.hp>0&&p.hp<g.hero.hp*.12)g.lowSince=g.time;
     g.shakeAt=g.time;g.lastHit=e.kind;A.play('hit');B.vibrate('heavy');fx('ring',p.x,p.y,27,'#fc8876',.3);
   }
@@ -7150,6 +7155,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
       g.spawnIn=C.spawnDelay(g);
     }
     if(g.mode==='endless'&&Math.floor(old/60)<Math.floor(g.time/60)){
+      if(C.speedLimit(g)>C.speedLimit(g,old))floatLabel('解锁 '+C.speedLimit(g)+'×',g.p.x,g.p.y-42,'#ffe9a6');
       g.mutateAt=g.time;
       if(Math.floor(g.time/60)%2)A.play('epoch');
     }
@@ -7350,7 +7356,7 @@ document.body.innerHTML="\n<header class=\"mast\"><div class=\"brand\"><i class=
   }
   function cycleSpeed(){
     if(state!=='playing'||g.coaching)return;
-    g.timeScale=g.timeScale===1?1.5:g.timeScale===1.5?2:1;
+    g.timeScale=g.timeScale<C.speedLimit(g)?g.timeScale+.5:1;
     speedLabel();CP.save(g,H);
   }
   el('time-scale').addEventListener('click',cycleSpeed);
