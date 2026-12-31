@@ -342,17 +342,8 @@ kbd{font:600 10px var(--face);letter-spacing:1px;border-radius:6px;border:1px so
 .scope[data-screen=rank] .panel,.scope[data-screen=platform-rank] .panel,.scope[data-screen=record] .panel{height:100%;display:flex;flex-direction:column;overflow:hidden}
 .scope[data-screen=rank] #sheet-body,.scope[data-screen=platform-rank] #sheet-body,.scope[data-screen=record] #sheet-body{display:flex;flex:1;min-height:0;flex-direction:column}
 #sheet-kicker:empty{display:none}
-.rank-filters{display:flex;position:relative;flex:none;gap:6px;margin-bottom:7px}
-.rank-filters button{display:flex;gap:4px;align-items:center;flex:1;min-width:0;padding:4px 8px;border-radius:10px;background:#173748;color:#dff7f4;font-size:12px;font-weight:600}
-.rank-filters>button:after{content:"";width:6px;height:6px;margin:0 3px 4px auto;border:solid #91d5ca;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.rank-filters [aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:-3px}
-.rank-filters canvas{width:24px;height:24px;border-radius:7px;object-fit:cover}
-.rank-options{position:absolute;z-index:4;left:0;right:0;top:calc(100% + 5px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;border:1px solid #47737a;border-radius:14px;background:#102938;box-shadow:0 10px 24px #04101dda;max-height:42vh;overflow:auto}
-.rank-options button{background:transparent;border-color:transparent}
-.rank-options button:first-child:nth-last-child(odd){grid-column:1/-1}
-.rank-filters [aria-pressed=true],.rank-filters [aria-expanded=true]{background:#215453;border-color:#68c2ae;color:#bcffdf}
-@media(max-width:359px){.rank-filters button{font-size:11px;padding:4px;gap:2px}.rank-filters canvas{width:20px;height:20px}}
-.rank-options [aria-pressed=true]:after{content:"✓";margin-left:auto}
+.rank-filters{display:flex;align-items:center;gap:10px;flex:none;margin-bottom:6px;color:#c2e3df;font-size:12px}
+.season-tabs{font:inherit;color:#cdffef;background:#173845;border:1px solid #468482;border-radius:8px;padding:5px;min-height:34px}
 .rank-best,.rank-personal{display:flex;align-items:center;gap:8px}
 .rank-best{flex:none;justify-content:space-between;padding:6px 9px;gap:5px;margin:0 0 5px;background:#1b424b;border-radius:10px}
 .rank-best small,.rank-run small,.platform-nickname small{display:block;color:#abc8cd;font-size:11px;font-weight:500}
@@ -364,7 +355,7 @@ kbd{font:600 10px var(--face);letter-spacing:1px;border-radius:6px;border:1px so
 .rank-run small,.platform-nickname small{margin-top:2px}
 .board-tabs,.rank-source{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:2px;padding:3px;margin:0 0 7px;border:1px solid #385462;border-radius:11px;background:#122837}
 .rank-source{grid-template-columns:1fr 1fr}
-.platform-periods{grid-template-columns:repeat(4,minmax(0,1fr))}
+.platform-periods{grid-template-columns:repeat(auto-fit,minmax(20%,1fr))}
 .board-tabs button,.rank-source button{min-width:0;padding:2px;color:#bfd1d8;border-radius:8px;font-size:11px;font-weight:650;white-space:nowrap}
 .board-tabs button[aria-pressed=true],.rank-source button[aria-pressed=true]{color:#e0ffef;background:#285057;border:0;box-shadow:inset 0 0 0 1px #51817f}
 .rank-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
